@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+cohere
+pandas
+python-dotenv
+requests
+python-multipart
