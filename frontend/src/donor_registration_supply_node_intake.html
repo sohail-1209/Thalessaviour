@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thalessaviour | Donor Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><style id="bw-global">/* ===== Thalessaviour Global Design System ===== */*, *::before, *::after { box-sizing: border-box; }body { font-family: 'Inter', sans-serif !important; }.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }/* Sidebar uniform width & style */aside.w-64, aside[class*="w-64"] {  width: 256px !important;  background: #fee2e2 !important;  border-right: 1px solid #e2bebf !important;}/* Nav active state — standardized */aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {  background: #fecdd3 !important;  color: #2d3748 !important;  border-right: 3px solid #e93d5d !important;  font-weight: 600 !important;}/* Scrollbar uniform */::-webkit-scrollbar { width: 4px; }::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }/* Card uniform */.hf-card, .card-bw {  background: #ffffff;  border: 1px solid #e2bebf;  border-radius: 8px;}/* Header height consistency */header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {  height: 56px !important;  background: #ffffff !important;  border-bottom: 1px solid #e2bebf !important;}/* Primary color anchors */:root {  --bw-primary: #e93d5d;  --bw-primary-container: #e93d5d;  --bw-surface-low: #fee2e2;  --bw-outline: #e2bebf;  --bw-on-surface: #2d3748;  --bw-on-surface-variant: #64748b;}</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e93d5d",
+                        "primary-container": "#e93d5d",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#ffc7ca",
+                        "secondary": "#64748b",
+                        "secondary-container": "#fecdd3",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#2d3748",
+                        "tertiary": "#64748b",
+                        "tertiary-container": "#6b5757",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#e9cece",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "background": "#fdf5f6",
+                        "on-background": "#2d3748",
+                        "surface": "#fdf5f6",
+                        "on-surface": "#2d3748",
+                        "surface-variant": "#fbd1d4",
+                        "on-surface-variant": "#64748b",
+                        "outline": "#d4949b",
+                        "outline-variant": "#e2bebf",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#fee2e2",
+                        "surface-container": "#fce8eb",
+                        "surface-container-high": "#fcddde",
+                        "surface-container-highest": "#fbd1d4",
+                        "inverse-surface": "#213145",
+                        "inverse-on-surface": "#eaf1ff",
+                        "inverse-primary": "#ffb2b8"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "48px",
+                        "margin-mobile": "1rem",
+                        "max-width": "1440px",
+                        "gutter": "1.5rem",
+                        "stack-sm": "0.5rem",
+                        "stack-md": "1rem",
+                        "container-max": "1280px",
+                        "stack-lg": "2rem"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "caption": ["Inter", "sans-serif"],
+                        "label-bold": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "display-lg-mobile": ["Inter", "sans-serif"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+                        "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}],
+                        "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800"}],
+                        "caption": ["12px", {lineHeight: "16px", fontWeight: "500"}],
+                        "label-bold": ["14px", {lineHeight: "20px", fontWeight: "600"}],
+                        "headline-md": ["24px", {lineHeight: "32px", fontWeight: "700"}],
+                        "display-lg-mobile": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800"}]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 3px; }
+        
+        .form-shadow {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05), 0 20px 25px -5px rgb(0 0 0 / 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col selection:bg-primary-container selection:text-white">
+<!-- Top Navigation Anchor -->
+<header class="flex justify-between items-center px-margin-desktop w-full h-16 sticky top-0 z-50 border-b border-outline-variant/30 bg-surface/80 backdrop-blur-md">
+<div class="font-headline-md text-headline-md font-extrabold tracking-tighter text-primary">Thalessaviour</div>
+<button class="text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20 px-4 py-2 rounded-lg">
+            Abort Registration
+        </button>
+</header>
+<main class="flex-grow flex items-center justify-center p-6 md:p-margin-desktop relative">
+<!-- Registration Panel -->
+<div class="z-10 w-full max-w-4xl bg-white rounded-lg form-shadow p-8 md:p-12 border border-outline-variant/20">
+<!-- Header -->
+<div class="flex justify-between items-start mb-10">
+<div class="space-y-1">
+<h1 class="font-headline-md text-3xl text-on-surface">Donor Intake Form</h1>
+<p class="text-sm text-on-surface-variant">Secure and frictionless contribution.</p>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="space-y-12" onsubmit="window.location.href='./system_access_otp_verification.html?role=donor'; return false;">
+
+<!-- Section 1: Personal Identity -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<h2 class="text-xs font-bold uppercase tracking-widest text-primary">Personal Identity</h2>
+<div class="h-px flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 gap-gutter md:grid-cols-2">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface">Full Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/10 text-on-surface placeholder:text-on-surface-variant/40 transition-all" placeholder="e.g. Aakash Singh" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface">Mobile Number</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/10 text-on-surface placeholder:text-on-surface-variant/40 transition-all" placeholder="91-9988776655" type="tel"/>
+<p class="mt-1.5 text-[11px] text-on-surface-variant/70">Used for 2FA and urgent matching.</p>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface">Gender</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/10 text-on-surface transition-all">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+<option>Prefer not to say</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3.5 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Medical Profile -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<h2 class="text-xs font-bold uppercase tracking-widest text-primary">Medical Profile</h2>
+<div class="h-px flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 gap-gutter md:grid-cols-2">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface">Blood Group</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/10 text-on-surface transition-all">
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3.5 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface">Last Donation Date</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/10 text-on-surface transition-all" type="date"/>
+<span class="material-symbols-outlined absolute right-3 top-3.5 pointer-events-none text-primary" style="font-variation-settings: 'FILL' 1">calendar_today</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Ecosystem Preferences -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<h2 class="text-xs font-bold uppercase tracking-widest text-primary">Ecosystem Preferences</h2>
+<div class="h-px flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter items-start">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface">Location / Zip Code</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/10 text-on-surface placeholder:text-on-surface-variant/40 transition-all" placeholder="500081" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-primary">my_location</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface">City</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/10 text-on-surface placeholder:text-on-surface-variant/40 transition-all" placeholder="e.g. Hyderabad" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface">Area</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/10 text-on-surface placeholder:text-on-surface-variant/40 transition-all" placeholder="e.g. Madhapur" type="text"/>
+</div>
+<div class="space-y-2 md:col-span-1">
+<label class="text-sm font-semibold text-on-surface">Donation Agreement Type</label>
+<div class="space-y-3 mt-2">
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface-container-low border border-outline-variant/30 cursor-pointer hover:border-primary/50 transition-all group">
+<input checked="" class="w-4 h-4 text-primary-container border-outline-variant focus:ring-primary focus:ring-offset-0 transition-all" name="donation_agreement" type="radio" value="bridge"/>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Bridge Donation</span>
+<span class="text-[10px] text-on-surface-variant">Ongoing commitment</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface-container-low border border-outline-variant/30 cursor-pointer hover:border-primary/50 transition-all group">
+<input class="w-4 h-4 text-primary-container border-outline-variant focus:ring-primary focus:ring-offset-0 transition-all" name="donation_agreement" type="radio" value="one-time"/>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">One-time Donation</span>
+<span class="text-[10px] text-on-surface-variant">Single contribution</span>
+</div>
+</label>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface">Emergency Mobilization</label>
+<div class="flex items-start gap-4 p-4 rounded-lg bg-primary/5 border border-primary/10 mt-2">
+<label class="relative inline-flex items-center cursor-pointer mt-0.5 shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-on-surface-variant/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+<p class="text-[11px] leading-tight text-on-surface-variant font-medium italic">I agree to be contacted by the AI Persuader Agent for critical local shortages.</p>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface">Preferred Language</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/10 text-on-surface transition-all">
+<option>English</option>
+<option>Spanish</option>
+<option>Hindi</option>
+<option>Mandarin</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3.5 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Button -->
+<div class="pt-6">
+<button class="w-full bg-primary-container text-on-primary font-extrabold py-5 rounded-lg hover:bg-primary hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-[0.99] uppercase tracking-[0.15em] text-sm" type="submit" onclick="window.location.href='./system_access_otp_verification.html?role=donor'">
+                        Submit &amp; Secure Profile
+                    </button>
+</div>
+</form>
+</div>
+</main>
+<!-- Footer Anchor -->
+<footer class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-8 w-full border-t border-outline-variant/30 bg-white mt-auto">
+<div class="text-xs font-bold uppercase tracking-widest text-on-surface-variant/80 mb-4 md:mb-0">
+            © 2024 Thalessaviour LOGISTICS. <span class="text-primary-container">CRITICAL INFRASTRUCTURE SECURED.</span>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-2 justify-center">
+<a class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">Security Compliance</a>
+<a class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">SLA</a>
+</div>
+</footer>
+<!-- Script for Micro-interactions -->
+<script>
+        // Form Submission Mock
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'VALIDATING PROTOCOLS...';
+            btn.disabled = true;
+            btn.classList.add('opacity-80');
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined align-bottom mr-2">check_circle</span> REGISTRATION SUCCESSFUL';
+                btn.classList.remove('bg-primary-container');
+                btn.classList.add('bg-green-600');
+            }, 1500);
+        });
+    </script>
+</body></html>

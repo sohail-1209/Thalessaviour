@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thalessaviour | Organization Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><style id="bw-global">/* ===== Thalessaviour Global Design System ===== */*, *::before, *::after { box-sizing: border-box; }body { font-family: 'Inter', sans-serif !important; }.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }/* Sidebar uniform width & style */aside.w-64, aside[class*="w-64"] {  width: 256px !important;  background: #fee2e2 !important;  border-right: 1px solid #e2bebf !important;}/* Nav active state — standardized */aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {  background: #fecdd3 !important;  color: #2d3748 !important;  border-right: 3px solid #e93d5d !important;  font-weight: 600 !important;}/* Scrollbar uniform */::-webkit-scrollbar { width: 4px; }::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }/* Card uniform */.hf-card, .card-bw {  background: #ffffff;  border: 1px solid #e2bebf;  border-radius: 8px;}/* Header height consistency */header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {  height: 56px !important;  background: #ffffff !important;  border-bottom: 1px solid #e2bebf !important;}/* Primary color anchors */:root {  --bw-primary: #e93d5d;  --bw-primary-container: #e93d5d;  --bw-surface-low: #fee2e2;  --bw-outline: #e2bebf;  --bw-on-surface: #2d3748;  --bw-on-surface-variant: #64748b;}</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed": "#121c2b",
+                        "surface-variant": "#fbd1d4",
+                        "surface-container-highest": "#fbd1d4",
+                        "primary-fixed": "#ffdadb",
+                        "primary": "#e93d5d",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d9e3f8",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#f8dcdc",
+                        "error": "#ba1a1a",
+                        "surface": "#fdf5f6",
+                        "inverse-surface": "#213145",
+                        "secondary-fixed-dim": "#bdc7dc",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "background": "#fdf5f6",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#ba143e",
+                        "surface-container": "#fce8eb",
+                        "on-primary-container": "#ffc7ca",
+                        "tertiary": "#64748b",
+                        "surface-dim": "#fddbdf",
+                        "on-primary-fixed": "#40000e",
+                        "surface-container-high": "#fcddde",
+                        "inverse-primary": "#ffb2b8",
+                        "primary-fixed-dim": "#ffb2b8",
+                        "on-primary-fixed-variant": "#91002c",
+                        "on-background": "#2d3748",
+                        "secondary": "#64748b",
+                        "on-surface": "#2d3748",
+                        "surface-bright": "#fdf5f6",
+                        "tertiary-container": "#6b5757",
+                        "primary-container": "#e93d5d",
+                        "on-tertiary-fixed": "#261818",
+                        "on-tertiary-fixed-variant": "#554242",
+                        "on-secondary-fixed-variant": "#3d4758",
+                        "inverse-on-surface": "#eaf1ff",
+                        "outline-variant": "#e2bebf",
+                        "outline": "#d4949b"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "ROUND_EIGHT": "0.5rem"
+                    },
+                    spacing: {
+                        "unit": "4px",
+                        "stack-md": "1rem",
+                        "gutter": "1.5rem",
+                        "stack-sm": "0.5rem",
+                        "container-max": "1280px",
+                        "stack-lg": "2rem",
+                        "margin-mobile": "1rem",
+                        "margin-desktop": "48px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-mono": ["JetBrains Mono", "monospace"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        .pulse-ring {
+            position: relative;
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: currentColor;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+        }
+        .obsidian-card {
+            background: #ffffff;
+            border: 1px solid #e2bebf;
+            border-radius: 0.5rem; /* ROUND_EIGHT */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.2s ease;
+        }
+        .obsidian-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #fdf5f6;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #fbd1d4;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-[#fdf5f6] text-[#2d3748] selection:bg-primary-container selection:text-on-primary">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low border-r border-outline-variant flex flex-col p-unit z-50">
+<div class="px-4 py-6 border-b border-outline-variant/30">
+<h1 class="font-headline-md text-primary">Thalessaviour</h1>
+<p class="font-label-mono text-label-mono text-on-surface-variant opacity-60">NEO / Blood Bank</p>
+</div>
+<nav class="flex-1 mt-6 space-y-1 px-2">
+<a class="text-on-primary bg-primary-container font-bold rounded-lg my-1 flex items-center gap-3 px-3 py-2" href="./organization_command_center_infrastructure_sync.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-mono text-label-mono">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-variant/30 transition-all duration-200 p-2 flex items-center gap-3 px-3 rounded-lg" href="./organization_dataset_management_sync_hub.html">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-mono text-label-mono">Dataset</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-variant/30 transition-all duration-200 p-2 flex items-center gap-3 px-3 rounded-lg" href="./ngo_blood_bank_request_command_center.html">
+<span class="material-symbols-outlined">bloodtype</span>
+<span class="font-label-mono text-label-mono">Requests</span>
+</a>
+</nav>
+<div class="mt-auto px-2 pb-4 border-t border-outline-variant/30 pt-4">
+<a class="text-on-surface-variant hover:text-on-surface p-2 flex items-center gap-3 px-3" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-mono text-label-mono">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen flex flex-col bg-surface">
+<!-- Top Bar -->
+<header class="sticky top-0 bg-surface/90 backdrop-blur-md border-b border-outline-variant z-40 px-margin-desktop py-4 flex justify-between items-center">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md font-bold tracking-tight text-on-background">Organization Command Center</h2>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-primary font-label-mono text-label-mono">Infrastructure Sync: ACTIVE</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-4 text-on-surface-variant">
+<a class="text-primary font-bold font-label-mono text-label-mono" href="./organization_command_center_infrastructure_sync.html">Dashboard</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-mono text-label-mono" href="./organization_dataset_management_sync_hub.html">Dataset</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-mono text-label-mono" href="./ngo_blood_bank_request_command_center.html">Requests</a>
+</div>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined p-2 hover:bg-surface-variant/50 rounded-full text-on-surface-variant">notifications</button>
+<button class="material-symbols-outlined p-2 hover:bg-surface-variant/50 rounded-full text-on-surface-variant">settings</button>
+<div class="h-8 w-px bg-outline-variant mx-1"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right">
+<p class="font-label-mono text-label-mono leading-none font-bold text-on-surface">A. Sharma</p>
+<p class="font-label-mono text-[10px] text-on-surface-variant opacity-60">Sr. Administrator</p>
+</div>
+<img alt="A. Sharma Sr. Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIOtZlqYIE711xZnEPLUZjHsfBvkEb--DA0hH92i39iw_xHToLvRJMfAy4UmdE7zT861XfiX8d633GCg0l-lmrPCCiL2UObnywl0sg71VrVVW86ecjEBBhj-bhHWW_TJqVT5ug-fZwGuriKwaMwmQ927nqLTDWPw-9baD23KRBSceQEK5fMa5CUnJLkyPDxbBartAg9RMdwS_0tWRcA2WGRCnvlPzghFQB-AYin0Je4tJzjZ7exQWZEdkoM_WlJC7M8S05lRs_U3Ik"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 p-margin-desktop">
+<!-- Global Metrics Bento -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-margin-desktop">
+<!-- Active Cases -->
+<div class="obsidian-card p-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-mono text-label-mono text-primary font-bold">ACTIVE PATIENT CASES</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">more_vert</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-display font-headline-md leading-none text-on-surface">18</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono">Cases</span>
+</div>
+<div class="mt-4">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-mono text-[10px] text-on-surface-variant">Matching Engine Progress</span>
+<span class="font-label-mono text-[10px] text-primary">90%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[90%]"></div>
+</div>
+</div>
+</div>
+<!-- Successful Fulfillments -->
+<div class="obsidian-card p-6 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-mono text-label-mono text-secondary font-bold">SUCCESSFUL FULFILLMENTS</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">show_chart</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-display font-headline-md leading-none text-on-surface">64</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono">(Last 30 days)</span>
+</div>
+<p class="mt-4 font-label-mono text-[10px] text-on-surface-variant uppercase tracking-wider">Lives Impacted Global Node</p>
+</div>
+<!-- Inventory Alert -->
+<div class="obsidian-card p-6 relative overflow-hidden border-primary/20 bg-primary/5">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<span class="pulse-ring text-primary"></span>
+<span class="font-label-mono text-label-mono text-primary font-bold ml-4">REAL-TIME ALERT</span>
+</div>
+</div>
+<div class="space-y-1">
+<p class="text-primary font-label-mono text-xs font-bold uppercase">Critical Low</p>
+<p class="text-headline-lg font-headline-md text-on-surface">O-Negative</p>
+</div>
+<div class="mt-4 w-full bg-surface-container-high h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[15%]"></div>
+</div>
+</div>
+<!-- Volunteer Tasks -->
+<div class="obsidian-card p-6 border-on-secondary-container/20">
+<span class="font-label-mono text-label-mono text-secondary font-bold mb-4 block">TASK ASSIGNMENTS</span>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-body-sm font-label-mono text-on-surface">Sarah K. (v)</span>
+</div>
+<span class="text-[10px] text-primary bg-primary/10 px-1.5 rounded font-bold">Case P001</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-body-sm font-label-mono text-on-surface">James T. (v)</span>
+</div>
+<span class="text-[10px] text-on-surface-variant bg-surface-container-high px-1.5 rounded">Inventory Sync</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- High Priority Cases Table -->
+<div class="lg:col-span-8 obsidian-card flex flex-col overflow-hidden">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-white">
+<h3 class="font-label-mono text-label-mono text-on-surface font-bold uppercase tracking-widest">High Priority Cases</h3>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-low border border-outline-variant/30 rounded-ROUND_EIGHT pl-9 pr-4 py-1.5 text-xs font-label-mono text-on-surface w-48 focus:ring-1 focus:ring-primary focus:border-primary" placeholder="Filter patient ID..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">filter_list</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30 bg-surface-container-low/50">
+<th class="px-6 py-4 font-label-mono text-[11px] text-on-surface-variant uppercase font-bold">Patient ID</th>
+<th class="px-6 py-4 font-label-mono text-[11px] text-on-surface-variant uppercase font-bold">Match Status</th>
+<th class="px-6 py-4 font-label-mono text-[11px] text-on-surface-variant uppercase font-bold">Inventory</th>
+<th class="px-6 py-4 font-label-mono text-[11px] text-on-surface-variant uppercase font-bold">Shortlist</th>
+<th class="px-6 py-4 font-label-mono text-[11px] text-on-surface-variant uppercase font-bold">Assigned</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-label-mono text-sm font-bold text-on-surface">P001 - O-Neg</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-xs text-on-surface-variant">Scenario B Engaged</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs text-on-surface">Secured at [Apex Center]</td>
+<td class="px-6 py-4 text-[10px] text-primary font-bold uppercase">Manual Action</td>
+<td class="px-6 py-4 text-xs font-label-mono text-on-surface">Sarah K. (v)</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-label-mono text-sm font-bold text-on-surface">P002 - AB-Pos</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs text-on-surface-variant">Scenario A Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs text-on-surface">Awaiting Logistics Node</td>
+<td class="px-6 py-4 text-[10px] text-on-surface-variant uppercase">Auto-Queued</td>
+<td class="px-6 py-4 text-xs font-label-mono text-on-surface">James T. (v)</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-label-mono text-sm font-bold text-on-surface">P003 - O-Neg</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-xs text-on-surface-variant">Scenario B Engaged</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs text-on-surface">Secured at [Central]</td>
+<td class="px-6 py-4 text-[10px] text-primary font-bold uppercase">Urgent Action</td>
+<td class="px-6 py-4 text-xs font-label-mono text-on-surface">Sarah K. (v)</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-label-mono text-sm font-bold text-on-surface">P004 - B-Pos</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-xs text-on-surface-variant">Pending Signal</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs text-on-surface">In Transit (Region 4)</td>
+<td class="px-6 py-4 text-[10px] text-on-surface-variant uppercase">Verifying</td>
+<td class="px-6 py-4 text-xs font-label-mono text-on-surface-variant opacity-60">Unassigned</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors border-none">
+<td class="px-6 py-4 font-label-mono text-sm font-bold text-on-surface">P005 - O-Neg</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-xs text-on-surface-variant">Scenario B Engaged</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs text-on-surface">Matched locally</td>
+<td class="px-6 py-4 text-[10px] text-on-surface-variant uppercase">Pending Final</td>
+<td class="px-6 py-4 text-xs font-label-mono text-on-surface">Sarah K. (v)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Sidebar Panels -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- Critical Alerts -->
+<div class="obsidian-card p-6 border-primary/20">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-label-mono text-label-mono uppercase tracking-widest text-primary font-bold">Critical Alerts</h3>
+<span class="material-symbols-outlined text-primary text-sm">warning</span>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 p-3 rounded-ROUND_EIGHT border border-primary/20 bg-primary/5">
+<span class="material-symbols-outlined text-primary shrink-0">error_outline</span>
+<div>
+<p class="text-xs font-bold text-on-surface leading-tight">Low Inventory triggers (O-Neg)</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Threshold breach in Central Hub.</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-ROUND_EIGHT border border-primary/20 bg-primary/5">
+<span class="material-symbols-outlined text-primary shrink-0">error_outline</span>
+<div>
+<p class="text-xs font-bold text-on-surface leading-tight">Low Inventory triggers (AB-)</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Predicted depletion in 12 hours.</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-ROUND_EIGHT border border-primary/20 bg-primary/5">
+<span class="material-symbols-outlined text-primary shrink-0">emergency_home</span>
+<div>
+<p class="text-xs font-bold text-on-surface leading-tight">Persuader Agent Scenario B</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Action required for verification.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Volunteer Portal Status -->
+<div class="obsidian-card p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-label-mono text-label-mono uppercase tracking-widest text-on-surface font-bold">Volunteer Portal</h3>
+<button class="material-symbols-outlined text-on-surface-variant text-sm">more_horiz</button>
+</div>
+<div class="flex items-center gap-4 mb-6">
+<div class="p-3 bg-primary/10 rounded-ROUND_EIGHT">
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Current volunteer activity</p>
+<p class="text-[10px] text-on-surface-variant">1 volunteer active in node</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-high/50 rounded-ROUND_EIGHT border border-outline-variant/30 flex items-center justify-between group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div>
+<p class="text-xs font-bold text-on-surface">Persuader Agent B</p>
+<p class="text-[10px] text-on-surface-variant">Requirements verified</p>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: System Performance -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mt-margin-desktop">
+<div class="lg:col-span-1 obsidian-card p-6">
+<h3 class="font-label-mono text-label-mono uppercase tracking-widest mb-6 font-bold text-on-surface">Data Digitization Queue</h3>
+<div class="flex items-center justify-between border-t border-outline-variant/30 pt-4">
+<span class="text-xs font-label-mono text-on-surface">Patient Digitization</span>
+<div class="flex items-center gap-2 text-[10px] text-primary bg-primary/10 px-2 py-1 rounded font-bold">
+<span>Current Queue</span>
+<span class="material-symbols-outlined text-[12px]">expand_more</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-2 obsidian-card p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-label-mono text-label-mono uppercase tracking-widest font-bold text-on-surface">System Performance</h3>
+<div class="flex gap-4">
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant uppercase">Matching API Latency</p>
+<p class="text-sm font-bold text-primary">39.0ms</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant uppercase">Inventory API Latency</p>
+<p class="text-sm font-bold text-secondary">0.21ms</p>
+</div>
+</div>
+</div>
+<div class="h-16 flex items-end gap-1">
+<!-- Simulated Chart Bars -->
+<div class="bg-surface-container-high w-full h-[60%] rounded-t-sm"></div>
+<div class="bg-surface-container-high w-full h-[45%] rounded-t-sm"></div>
+<div class="bg-surface-container-high w-full h-[70%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[85%] rounded-t-sm opacity-60"></div>
+<div class="bg-surface-container-high w-full h-[55%] rounded-t-sm"></div>
+<div class="bg-surface-container-high w-full h-[40%] rounded-t-sm"></div>
+<div class="bg-secondary w-full h-[95%] rounded-t-sm opacity-60"></div>
+<div class="bg-surface-container-high w-full h-[65%] rounded-t-sm"></div>
+<div class="bg-surface-container-high w-full h-[50%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[75%] rounded-t-sm opacity-60"></div>
+<div class="bg-surface-container-high w-full h-[60%] rounded-t-sm"></div>
+<div class="bg-surface-container-high w-full h-[45%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-white border-t border-outline-variant py-6 px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4 mt-auto">
+<div class="flex items-center gap-4">
+<span class="font-label-mono text-label-mono text-outline">© 2023 Thalessaviour Logistics Network</span>
+<div class="flex items-center gap-3">
+<a class="font-label-mono text-[10px] text-outline hover:text-primary transition-colors" href="#">HIPAA Compliant</a>
+<span class="text-outline-variant">•</span>
+<a class="font-label-mono text-[10px] text-outline hover:text-primary transition-colors" href="#">GDPR</a>
+<span class="text-outline-variant">•</span>
+<a class="font-label-mono text-[10px] text-outline hover:text-primary transition-colors" href="#">Security Protocols</a>
+</div>
+</div>
+<div class="flex items-center gap-2 opacity-60">
+<span class="material-symbols-outlined text-[16px] text-primary">health_and_safety</span>
+<span class="font-label-mono text-[10px] uppercase tracking-tighter text-on-surface">Network Node: Secured</span>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interaction for pulsed nodes
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.obsidian-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    // Styles are handled via CSS transitions for consistency
+                });
+            });
+        });
+    </script>
+</body></html>

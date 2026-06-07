@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thalessaviour | Donor Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><style id="bw-global">/* ===== Thalessaviour Global Design System ===== */*, *::before, *::after { box-sizing: border-box; }body { font-family: 'Inter', sans-serif !important; }.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }/* Sidebar uniform width & style */aside.w-64, aside[class*="w-64"] {  width: 256px !important;  background: #fee2e2 !important;  border-right: 1px solid #e2bebf !important;}/* Nav active state — standardized */aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {  background: #fecdd3 !important;  color: #2d3748 !important;  border-right: 3px solid #e93d5d !important;  font-weight: 600 !important;}/* Scrollbar uniform */::-webkit-scrollbar { width: 4px; }::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }/* Card uniform */.hf-card, .card-bw {  background: #ffffff;  border: 1px solid #e2bebf;  border-radius: 8px;}/* Header height consistency */header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {  height: 56px !important;  background: #ffffff !important;  border-bottom: 1px solid #e2bebf !important;}/* Primary color anchors */:root {  --bw-primary: #e93d5d;  --bw-primary-container: #e93d5d;  --bw-surface-low: #fee2e2;  --bw-outline: #e2bebf;  --bw-on-surface: #2d3748;  --bw-on-surface-variant: #64748b;}</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  * { font-family: 'Inter', sans-serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; font-size: 20px; }
+  .nav-active { background: #fecdd3; color: #2d3748; border-right: 3px solid #e93d5d; font-weight: 600; }
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 20px; font-size: 12px; line-height: 16px; letter-spacing: 0.05em; font-family: 'JetBrains Mono', monospace; color: #64748b; transition: background 0.15s, color 0.15s; text-decoration: none; }
+  .nav-item:hover:not(.nav-active) { background: #fcddde; color: #2d3748; }
+  .scrollbar::-webkit-scrollbar { width: 4px; } .scrollbar::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }
+  .field-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin-bottom: 4px; display: block; }
+  .field-input { width: 100%; background: #fdf5f6; border: 1px solid #e2bebf; padding: 10px 12px; font-size: 13px; color: #2d3748; border-radius: 4px; outline: none; }
+  .field-input:focus { border-color: #e93d5d; box-shadow: 0 0 0 2px rgba(141,0,42,0.1); }
+</style>
+</head>
+<body class="bg-[#fdf5f6] text-[#2d3748] flex h-screen overflow-hidden">
+
+<!-- Sidebar -->
+<aside class="w-64 h-screen fixed left-0 top-0 bg-[#fee2e2] border-r border-[#e2bebf] flex flex-col z-50">
+  <div class="px-6 py-6 border-b border-[#e2bebf]">
+    <h1 class="text-[18px] font-extrabold text-[#e93d5d] tracking-tight">Thalessaviour</h1>
+    <p class="mono text-[10px] text-[#64748b] tracking-widest uppercase mt-1">Donor Portal</p>
+  </div>
+  <nav class="flex-1 py-4 space-y-0.5">
+    <a class="nav-item" href="./donor_node_mission_control.html">
+      <span class="material-symbols-outlined">dashboard</span>Dashboard
+    </a>
+    <a class="nav-item nav-active" href="./donor_profile_account_management.html">
+      <span class="material-symbols-outlined">manage_accounts</span>Profile
+    </a>
+  </nav>
+  <div class="px-4 py-4 border-t border-[#e2bebf]">
+    <button class="w-full py-3 bg-[#e93d5d] text-white mono text-[11px] font-semibold tracking-wider flex items-center justify-center gap-2 hover:bg-[#e93d5d] transition-colors rounded">
+      <span class="material-symbols-outlined" style="font-size:16px">emergency</span>EMERGENCY REQUEST
+    </button>
+    <a class="flex items-center gap-2 mt-3 px-2 py-2 text-[#64748b] hover:text-[#2d3748] mono text-[11px] transition-colors" href="#">
+      <span class="material-symbols-outlined" style="font-size:16px">logout</span>Log Out
+    </a>
+  </div>
+</aside>
+
+<!-- Main -->
+<div class="flex-1 ml-64 flex flex-col overflow-hidden">
+  <!-- Header -->
+  <header class="h-14 bg-white border-b border-[#e2bebf] px-8 flex items-center justify-between flex-shrink-0 sticky top-0 z-40">
+    <div>
+      <h2 class="text-[18px] font-bold text-[#2d3748] tracking-tight">Profile Settings</h2>
+      <p class="text-[11px] text-[#64748b]">Manage your identity and medical eligibility data</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="text-right">
+        <p class="mono text-[11px] font-semibold text-[#2d3748]">GUARDIAN-704</p>
+        <p class="mono text-[10px] text-[#64748b]">O- NEGATIVE · UNIVERSAL HERO</p>
+      </div>
+      <img class="w-9 h-9 rounded-full border-2 border-[#e93d5d] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDs7RdnEy5Yl_S1ANE1W3YRBHdwza9jKgTguQiWGkTUqfWlQhEkE-gxXNCpp0DaEd6WT0xVZucGrnUjErzUiYDkIy6Osf8Ofsa6QSIq-Of8Vp0XhQ7JGpHCLd8hnY6JLJ_6CjbYif7xlyqiKRPFTjr-MAd4BlcYEh4NOmHLnuL800u80kwaBDDs59tW28yOU0gLCAGquWXC2ZaQORAJXDXrrRBwTI_8MbrrQS21wtDlOOfiiqIc2aJtS8Li67Ks_FZrbzJSV-fPJb9" alt="Profile"/>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="flex-1 overflow-y-auto scrollbar p-8">
+    <div class="max-w-3xl space-y-6">
+
+      <!-- Personal Identity -->
+      <section class="bg-white border border-[#e2bebf] rounded-lg p-6">
+        <div class="flex items-center gap-2 mb-5 pb-4 border-b border-[#e2bebf]">
+          <span class="material-symbols-outlined text-[#e93d5d]">person</span>
+          <h3 class="mono text-[11px] font-bold uppercase tracking-widest text-[#2d3748]">Personal Identity</h3>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="field-label">Full Name</label>
+            <input class="field-input" type="text" value="Alex Guardian"/>
+          </div>
+          <div>
+            <label class="field-label">Gender</label>
+            <select class="field-input">
+              <option>Male</option><option>Female</option><option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Mobile Number</label>
+            <input class="field-input" type="tel" value="+91 98765 43210"/>
+          </div>
+          <div>
+            <label class="field-label">City</label>
+            <input class="field-input" type="text" value="Hyderabad"/>
+          </div>
+          <div>
+            <label class="field-label">Area</label>
+            <input class="field-input" type="text" value="Banjara Hills"/>
+          </div>
+          <div>
+            <label class="field-label">Pincode</label>
+            <input class="field-input" type="text" value="500034"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- Medical Profile -->
+      <section class="bg-white border border-[#e2bebf] rounded-lg p-6">
+        <div class="flex items-center gap-2 mb-5 pb-4 border-b border-[#e2bebf]">
+          <span class="material-symbols-outlined text-[#e93d5d]">bloodtype</span>
+          <h3 class="mono text-[11px] font-bold uppercase tracking-widest text-[#2d3748]">Medical & Commitment Profile</h3>
+        </div>
+        <div class="mb-5">
+          <label class="field-label mb-3">Blood Group</label>
+          <div class="grid grid-cols-8 gap-2">
+            <button class="py-2 border border-[#e2bebf] bg-[#fdf5f6] mono text-[11px] rounded hover:border-[#e93d5d] transition-colors">O+</button>
+            <button class="py-2 border-2 border-[#e93d5d] bg-[#e93d5d] text-white mono text-[11px] rounded font-bold">O−</button>
+            <button class="py-2 border border-[#e2bebf] bg-[#fdf5f6] mono text-[11px] rounded hover:border-[#e93d5d] transition-colors">A+</button>
+            <button class="py-2 border border-[#e2bebf] bg-[#fdf5f6] mono text-[11px] rounded hover:border-[#e93d5d] transition-colors">A−</button>
+            <button class="py-2 border border-[#e2bebf] bg-[#fdf5f6] mono text-[11px] rounded hover:border-[#e93d5d] transition-colors">B+</button>
+            <button class="py-2 border border-[#e2bebf] bg-[#fdf5f6] mono text-[11px] rounded hover:border-[#e93d5d] transition-colors">B−</button>
+            <button class="py-2 border border-[#e2bebf] bg-[#fdf5f6] mono text-[11px] rounded hover:border-[#e93d5d] transition-colors">AB+</button>
+            <button class="py-2 border border-[#e2bebf] bg-[#fdf5f6] mono text-[11px] rounded hover:border-[#e93d5d] transition-colors">AB−</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="field-label">Last Donation Date</label>
+            <input class="field-input" type="date" value="2024-09-12"/>
+          </div>
+          <div>
+            <label class="field-label">Weight (kg)</label>
+            <input class="field-input" type="number" value="72"/>
+          </div>
+          <div>
+            <label class="field-label">Any Chronic Illness?</label>
+            <select class="field-input"><option>None</option><option>Diabetes</option><option>Hypertension</option><option>Other</option></select>
+          </div>
+          <div>
+            <label class="field-label">Commitment Level</label>
+            <select class="field-input"><option>Emergency Only</option><option selected>Regular</option><option>On-Call</option></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Save -->
+      <div class="flex justify-end gap-3">
+        <button class="px-6 py-2.5 border border-[#e2bebf] text-[#64748b] mono text-[11px] rounded hover:bg-[#fce8eb] transition-colors">RESET</button>
+        <button class="px-6 py-2.5 bg-[#e93d5d] text-white mono text-[11px] font-semibold rounded hover:bg-[#e93d5d] transition-colors">SAVE PROFILE</button>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
+

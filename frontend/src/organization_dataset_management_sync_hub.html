@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thalessaviour | Dataset Management</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><style id="bw-global">/* ===== Thalessaviour Global Design System ===== */*, *::before, *::after { box-sizing: border-box; }body { font-family: 'Inter', sans-serif !important; }.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }/* Sidebar uniform width & style */aside.w-64, aside[class*="w-64"] {  width: 256px !important;  background: #fee2e2 !important;  border-right: 1px solid #e2bebf !important;}/* Nav active state — standardized */aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {  background: #fecdd3 !important;  color: #2d3748 !important;  border-right: 3px solid #e93d5d !important;  font-weight: 600 !important;}/* Scrollbar uniform */::-webkit-scrollbar { width: 4px; }::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }/* Card uniform */.hf-card, .card-bw {  background: #ffffff;  border: 1px solid #e2bebf;  border-radius: 8px;}/* Header height consistency */header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {  height: 56px !important;  background: #ffffff !important;  border-bottom: 1px solid #e2bebf !important;}/* Primary color anchors */:root {  --bw-primary: #e93d5d;  --bw-primary-container: #e93d5d;  --bw-surface-low: #fee2e2;  --bw-outline: #e2bebf;  --bw-on-surface: #2d3748;  --bw-on-surface-variant: #64748b;}</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-container-lowest": "#ffffff", error: "#ba1a1a", "on-error-container": "#93000a", "surface-container": "#fce8eb", "surface-bright": "#fdf5f6", secondary: "#64748b", "on-tertiary-fixed-variant": "#554242", "primary-container": "#e93d5d", "on-error": "#ffffff", "on-secondary-fixed": "#121c2b", "error-container": "#ffdad6", "on-primary-fixed-variant": "#91002c", "tertiary-fixed": "#f8dcdc", "surface-container-low": "#fee2e2", "surface-container-high": "#fcddde", "on-tertiary-fixed": "#261818", tertiary: "#64748b", "surface-variant": "#fbd1d4", "on-secondary-container": "#2d3748", "secondary-fixed-dim": "#bdc7dc", "on-secondary": "#ffffff", surface: "#fdf5f6", "secondary-fixed": "#d9e3f8", "on-primary": "#ffffff", "on-tertiary": "#ffffff", "on-secondary-fixed-variant": "#3d4758", "inverse-primary": "#ffb2b8", "secondary-container": "#fecdd3", "primary-fixed-dim": "#ffb2b8", "inverse-surface": "#213145", background: "#fdf5f6", outline: "#d4949b", "on-tertiary-container": "#e9cece", "on-primary-container": "#ffc7ca", "surface-container-highest": "#fbd1d4", "outline-variant": "#e2bebf", "surface-dim": "#fddbdf", "tertiary-fixed-dim": "#dbc0c0", "on-background": "#2d3748", "on-surface": "#2d3748", "inverse-on-surface": "#eaf1ff", "tertiary-container": "#6b5757", primary: "#e93d5d", "primary-fixed": "#ffdadb", "on-surface-variant": "#64748b", "on-primary-fixed": "#40000e", "surface-tint": "#ba143e"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {unit: "4px", "margin-mobile": "1rem", "margin-desktop": "48px", gutter: "1.5rem", "max-width": "1440px", "stack-sm": "0.5rem", "stack-md": "1rem", "container-max": "1280px", "stack-lg": "2rem"}, fontFamily: {"label-mono": ["JetBrains Mono"], display: ["Inter"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "body-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-md": ["Inter"], headline: ["Inter"], body: ["Inter"], label: ["Inter"], "body-md": ["Inter"], "label-bold": ["Inter"], "display-lg-mobile": ["Inter"], caption: ["Inter"], "display-lg": ["Inter"]}, fontSize: {"label-mono": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], display: ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "700"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-bold": ["14px", {lineHeight: "20px", fontWeight: "600"}], "display-lg-mobile": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800"}], caption: ["12px", {lineHeight: "16px", fontWeight: "500"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800"}]}}}};</script>
+<style>
+        .pulse-ring {
+            position: relative;
+        }
+        .pulse-ring::before, .pulse-ring::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            animation: pulse-expand 2s infinite ease-out;
+            opacity: 0;
+        }
+        .pulse-ring::after {
+            animation-delay: 1s;
+        }
+        @keyframes pulse-expand {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+        }
+        .signal-path {
+            background: linear-gradient(90deg, transparent 0%, #1F2937 50%, transparent 100%);
+            height: 1px;
+            width: 100%;
+        }
+        .data-grid-item:hover {
+            box-shadow: 0 0 15px rgba(255, 180, 171, 0.05);
+        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #0e0e11; }
+        ::-webkit-scrollbar-thumb { background: #353438; }
+        ::-webkit-scrollbar-thumb:hover { background: #ffb4ab; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen left-0 w-64 bg-surface-container-low border-r border-outline-variant fixed z-50">
+<div class="px-6 py-8">
+<h1 class="font-display text-headline-md text-on-surface font-bold tracking-tight">Thalessaviour</h1>
+<p class="font-label-mono text-label-mono text-on-surface-variant mt-1 opacity-60">NEO / Blood Bank</p>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 font-label-mono text-label-mono text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors group" href="./organization_command_center_infrastructure_sync.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 font-label-mono text-label-mono text-primary-fixed border-l-2 border-primary-container bg-surface-container-highest transition-transform active:scale-95" href="./organization_dataset_management_sync_hub.html">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Dataset</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 font-label-mono text-label-mono text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors group" href="./ngo_blood_bank_request_command_center.html">
+<span class="material-symbols-outlined text-[20px]">bloodtype</span>
+<span>Requests</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-3 mb-4">
+<img alt="System Administrator" class="w-10 h-10 rounded-lg object-cover grayscale brightness-75 border border-outline-variant" data-alt="A cinematic close-up portrait of a technical system administrator in a darkened, high-tech server room environment. The lighting is low-key with a cool blue and sharp red accent palette, highlighting the contours of their face. They are wearing professional, modern technical attire. The mood is serious, authoritative, and focused, echoing the infrastructure's critical nature." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeqX7FQuGXBKxJcykLJ6sC_PAUBey31diD2An8DJ6Rlvc8G2epdiygKyY-6qrBl_psGWogxW610LmieXWltAn3YTiSbGW25eKxrXtr2kp7s9iWBqWu9f6JesY5p9MMYMNT5EABO8z3EGf5D6MOU63Dd4CBgGmhMS1kX8LguvyS_toaUAcgTIqRm2bcivJJyifHdbBBSWHsL-4C7qPp6QlOSJnwb-BOJ4d0Rjx77jUiY3zlsgbUgx7Skj8r5uoOvUKRTZqN6u3W_H_1"/>
+<div>
+<p class="font-label-mono text-label-mono text-on-surface">Admin_014</p>
+<p class="text-[10px] text-primary font-bold uppercase tracking-widest">Active Node</p>
+</div>
+</div>
+<a class="flex items-center gap-2 font-label-mono text-label-mono text-on-surface-variant hover:text-on-surface transition-colors py-2" href="#">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+Log Out
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface-dim h-16 flex justify-between items-center px-margin-desktop border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-8">
+<h2 class="font-headline-md text-headline-md text-primary">Inventory Management</h2>
+<div class="hidden lg:flex items-center gap-4 bg-surface-container-low px-4 py-2 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 font-label-mono text-label-mono text-on-surface w-64 placeholder:text-outline" placeholder="Search dataset IDs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary pulse-ring"></div>
+<span class="font-label-mono text-label-mono text-tertiary">SYSTEM_STABLE</span>
+</div>
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-error hover:opacity-80 transition-opacity">emergency</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">account_circle</button>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-margin-desktop space-y-8 flex-1">
+<!-- Section 1: Dataset Overview (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Donor Database Card -->
+<div class="bg-surface-container-low border border-outline-variant p-6 data-grid-item transition-all flex flex-col justify-between group">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-mono text-label-mono text-outline uppercase tracking-widest">Pool_01</span>
+<span class="material-symbols-outlined text-tertiary opacity-50">group</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Donor Database</h3>
+<p class="font-label-mono text-label-mono text-on-surface-variant">Total Verified Entities</p>
+</div>
+<div class="mt-8 flex items-baseline gap-2">
+<span class="text-4xl font-bold font-display tracking-tight text-on-surface">12,482</span>
+<span class="text-tertiary font-label-mono text-[10px]">+1.2% / 24h</span>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="text-[10px] font-label-mono text-outline">VALIDATION_PASS</span>
+<span class="w-12 h-1 bg-tertiary-container overflow-hidden">
+<span class="block h-full bg-tertiary w-4/5 animate-pulse"></span>
+</span>
+</div>
+</div>
+<!-- Blood Inventory Card -->
+<div class="bg-surface-container-low border border-outline-variant p-6 data-grid-item transition-all flex flex-col justify-between group">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-mono text-label-mono text-outline uppercase tracking-widest">Pool_02</span>
+<span class="material-symbols-outlined text-primary opacity-50" data-weight="fill">bloodtype</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Blood Inventory</h3>
+<p class="font-label-mono text-label-mono text-on-surface-variant">Live Reserve Units</p>
+</div>
+<div class="mt-8 flex items-baseline gap-2">
+<span class="text-4xl font-bold font-display tracking-tight text-on-surface">4,819</span>
+<span class="text-error font-label-mono text-[10px]">-0.4% / 24h</span>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="text-[10px] font-label-mono text-outline">CRITICAL_LEVEL_ALERT</span>
+<span class="w-12 h-1 bg-surface-variant overflow-hidden">
+<span class="block h-full bg-primary w-1/3"></span>
+</span>
+</div>
+</div>
+<!-- Validation Status / Sync -->
+<div class="bg-surface-container-high border border-primary-container/20 p-6 data-grid-item transition-all flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-mono text-label-mono text-outline uppercase tracking-widest">Compliance_System</span>
+<span class="material-symbols-outlined text-secondary opacity-50">verified_user</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Audit Compliance</h3>
+<div class="flex gap-2 flex-wrap mt-4">
+<span class="px-2 py-1 border border-outline-variant font-label-mono text-[10px] text-on-surface">HIPAA: ACTIVE</span>
+<span class="px-2 py-1 border border-outline-variant font-label-mono text-[10px] text-on-surface">GDPR: COMPLIANT</span>
+<span class="px-2 py-1 border border-primary font-label-mono text-[10px] text-primary">ENCRYPTED: AES-256</span>
+</div>
+</div>
+<button class="mt-6 flex items-center justify-center gap-3 bg-on-surface text-background font-label-mono text-label-mono py-3 hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+                        TRIGGER SYNC ENGINE
+                    </button>
+</div>
+</section>
+<!-- Section 2: Data Records Table -->
+<section class="bg-surface-container-low border border-outline-variant flex flex-col">
+<div class="p-6 border-b border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-4">
+<h4 class="font-headline-md text-on-surface">Operational Records</h4>
+<div class="signal-path w-32 hidden lg:block"></div>
+<span class="font-label-mono text-label-mono text-outline">4,192 TOTAL ENTRIES</span>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 border border-outline-variant font-label-mono text-label-mono text-on-surface-variant hover:border-on-surface-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+<button class="px-4 py-2 border border-outline-variant font-label-mono text-label-mono text-on-surface-variant hover:border-on-surface-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Export CSV
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container font-label-mono text-label-mono text-outline border-b border-outline-variant">
+<th class="px-6 py-4 font-medium uppercase tracking-widest">Entry ID</th>
+<th class="px-6 py-4 font-medium uppercase tracking-widest">Node Path</th>
+<th class="px-6 py-4 font-medium uppercase tracking-widest">Type / Unit</th>
+<th class="px-6 py-4 font-medium uppercase tracking-widest">Last Updated</th>
+<th class="px-6 py-4 font-medium uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 font-medium uppercase tracking-widest">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4 font-label-mono text-label-mono text-on-surface">BW-D82-X91</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold">Central General Hospital</span>
+<span class="text-[10px] font-label-mono text-outline">LAT: 40.7128 | LON: -74.0060</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-primary-container/10 border border-primary-container text-primary font-label-mono text-[10px] font-bold">O-NEGATIVE / 12U</span>
+</td>
+<td class="px-6 py-4 font-label-mono text-[11px] text-on-surface-variant">2024-05-12T09:44:12Z</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-mono text-[10px] text-on-surface uppercase">Verified</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors cursor-pointer">edit_note</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4 font-label-mono text-label-mono text-on-surface">BW-D82-Y42</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold">Eastside Logistics Hub</span>
+<span class="text-[10px] font-label-mono text-outline">LAT: 34.0522 | LON: -118.2437</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-secondary-container/10 border border-secondary-container text-secondary font-label-mono text-[10px] font-bold">A-POSITIVE / 45U</span>
+</td>
+<td class="px-6 py-4 font-label-mono text-[11px] text-on-surface-variant">2024-05-12T10:12:05Z</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-mono text-[10px] text-on-surface uppercase">Low_Stock</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors cursor-pointer">edit_note</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4 font-label-mono text-label-mono text-on-surface">BW-D82-Z22</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold">North Ridge Medical Center</span>
+<span class="text-[10px] font-label-mono text-outline">LAT: 41.8781 | LON: -87.6298</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 border border-outline-variant text-on-surface-variant font-label-mono text-[10px] font-bold">B-NEGATIVE / 08U</span>
+</td>
+<td class="px-6 py-4 font-label-mono text-[11px] text-on-surface-variant">2024-05-11T23:58:11Z</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error pulse-ring"></span>
+<span class="font-label-mono text-[10px] text-error uppercase font-bold">Audit_Pending</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors cursor-pointer">edit_note</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<p class="font-label-mono text-[10px] text-outline">SHOWING 50 OF 4,192 RECORDS</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined text-[16px]">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center border border-primary text-primary font-label-mono text-[10px]">01</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:bg-surface-container-high font-label-mono text-[10px]">02</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+</div>
+</div>
+</section>
+<!-- Section 3: Re-upload / Manual Patch Cluster -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter pb-margin-desktop">
+<div class="border border-outline-variant p-8 bg-surface-container-lowest flex flex-col items-center justify-center text-center space-y-4">
+<span class="material-symbols-outlined text-outline text-[48px]">upload_file</span>
+<h5 class="font-headline-md">CSV / API Bulk Patch</h5>
+<p class="font-body-sm text-on-surface-variant max-w-sm">Overwrite or append data pools using localized encrypted manifests. Supports JSON, CSV, and XML formats.</p>
+<button class="px-8 py-3 border border-outline hover:bg-surface-container-high transition-colors font-label-mono text-label-mono">INITIATE UPLOAD</button>
+</div>
+<div class="border border-outline-variant p-8 bg-surface-container-lowest">
+<h5 class="font-headline-md mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">history</span>
+                        System Sync Logs
+                    </h5>
+<div class="space-y-4 font-label-mono text-label-mono">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/20">
+<span class="text-on-surface">MANUAL_OVERRIDE_09</span>
+<span class="text-outline">10:42:01</span>
+<span class="text-tertiary">SUCCESS</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/20">
+<span class="text-on-surface">INVENTORY_POLL_NYC</span>
+<span class="text-outline">09:15:33</span>
+<span class="text-tertiary">SUCCESS</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/20">
+<span class="text-on-surface">DONOR_V_SYNC_AUTO</span>
+<span class="text-outline">08:00:00</span>
+<span class="text-error font-bold">RETRYING...</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-on-surface">GDPR_COMPLIANCE_RUN</span>
+<span class="text-outline">00:00:01</span>
+<span class="text-tertiary">SUCCESS</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest h-12 border-t border-outline-variant flex justify-between items-center px-margin-desktop w-full shrink-0">
+<p class="font-label-mono text-label-mono text-on-surface-variant">© 2024 Thalessaviour Logistics. System Status: Operational.</p>
+<div class="flex gap-6">
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-tertiary-fixed underline" href="#">Compliance</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-tertiary-fixed underline" href="#">Privacy Policy</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-tertiary-fixed underline" href="#">Technical Logs</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interaction: Sync animation simulation
+        document.querySelector('button:contains("TRIGGER SYNC ENGINE")')?.addEventListener('click', function() {
+            this.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">sync</span> SYNCHRONIZING...';
+            this.classList.add('opacity-80');
+            setTimeout(() => {
+                this.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span> SYNC COMPLETE';
+                this.classList.remove('opacity-80');
+                this.classList.add('bg-tertiary');
+                setTimeout(() => {
+                    this.innerHTML = '<span class="material-symbols-outlined text-[18px]">sync</span> TRIGGER SYNC ENGINE';
+                    this.classList.remove('bg-tertiary');
+                }, 2000);
+            }, 3000);
+        });
+
+        // Search highlight mock
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value.toUpperCase();
+            document.querySelectorAll('td:first-child').forEach(td => {
+                if (val && td.textContent.includes(val)) {
+                    td.classList.add('text-primary');
+                } else {
+                    td.classList.remove('text-primary');
+                }
+            });
+        });
+    </script>
+</body></html>

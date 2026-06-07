@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thalessaviour | Donor Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><style id="bw-global">/* ===== Thalessaviour Global Design System ===== */*, *::before, *::after { box-sizing: border-box; }body { font-family: 'Inter', sans-serif !important; }.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }/* Sidebar uniform width & style */aside.w-64, aside[class*="w-64"] {  width: 256px !important;  background: #fee2e2 !important;  border-right: 1px solid #e2bebf !important;}/* Nav active state — standardized */aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {  background: #fecdd3 !important;  color: #2d3748 !important;  border-right: 3px solid #e93d5d !important;  font-weight: 600 !important;}/* Scrollbar uniform */::-webkit-scrollbar { width: 4px; }::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }/* Card uniform */.hf-card, .card-bw {  background: #ffffff;  border: 1px solid #e2bebf;  border-radius: 8px;}/* Header height consistency */header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {  height: 56px !important;  background: #ffffff !important;  border-bottom: 1px solid #e2bebf !important;}/* Primary color anchors */:root {  --bw-primary: #e93d5d;  --bw-primary-container: #e93d5d;  --bw-surface-low: #fee2e2;  --bw-outline: #e2bebf;  --bw-on-surface: #2d3748;  --bw-on-surface-variant: #64748b;}</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --primary: #e93d5d;
+    --primary-container: #e93d5d;
+    --on-primary: #ffffff;
+    --secondary: #64748b;
+    --secondary-container: #fecdd3;
+    --on-secondary-container: #2d3748;
+    --tertiary: #64748b;
+    --outline: #d4949b;
+    --outline-variant: #e2bebf;
+    --background: #fdf5f6;
+    --surface: #fdf5f6;
+    --surface-container-lowest: #ffffff;
+    --surface-container-low: #fee2e2;
+    --surface-container: #fce8eb;
+    --surface-container-high: #fcddde;
+    --on-surface: #2d3748;
+    --on-surface-variant: #64748b;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: 'Inter', sans-serif;
+  }
+  * { font-family: var(--font-sans); }
+  .mono { font-family: var(--font-mono); }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+    font-size: 20px;
+  }
+  .sidebar { width: 256px; }
+  .pulse-dot::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-container);
+    animation: pulse-ring 2s infinite;
+    opacity: 0;
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+  .card {
+    background: var(--surface-container-lowest);
+    border: 1px solid var(--outline-variant);
+    border-radius: 8px;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .scrollbar::-webkit-scrollbar { width: 4px; }
+  .scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }
+  .nav-active {
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    border-right: 3px solid var(--primary-container);
+    font-weight: 600;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 20px;
+    font-size: 12px; line-height: 16px; letter-spacing: 0.05em;
+    font-family: var(--font-mono);
+    color: var(--on-surface-variant);
+    transition: background 0.15s, color 0.15s;
+    text-decoration: none;
+  }
+  .nav-item:hover:not(.nav-active) { background: var(--surface-container-high); color: var(--on-surface); }
+</style>
+<script>tailwind.config = {theme:{extend:{colors:{"primary":"#e93d5d","primary-container":"#e93d5d","on-primary":"#ffffff","secondary-container":"#fecdd3","on-secondary-container":"#2d3748","outline-variant":"#e2bebf","outline":"#d4949b","surface-container-lowest":"#ffffff","surface-container-low":"#fee2e2","surface-container":"#fce8eb","surface-container-high":"#fcddde","on-surface":"#2d3748","on-surface-variant":"#64748b","background":"#fdf5f6","tertiary":"#64748b"}}}}</script>
+</head>
+<body class="bg-[#fdf5f6] text-[#2d3748] flex h-screen overflow-hidden">
+
+<!-- Sidebar -->
+<aside class="sidebar h-screen fixed left-0 top-0 bg-[#fee2e2] border-r border-[#e2bebf] flex flex-col z-50">
+  <div class="px-6 py-6 border-b border-[#e2bebf]">
+    <h1 class="text-[18px] font-extrabold text-[#e93d5d] tracking-tight leading-tight">Thalessaviour</h1>
+    <div class="flex items-center gap-2 mt-1">
+      <span class="relative flex w-2 h-2"><span class="pulse-dot relative inline-flex rounded-full w-2 h-2 bg-[#e93d5d]"></span></span>
+      <p class="mono text-[10px] text-[#64748b] tracking-widest uppercase">Donor Portal</p>
+    </div>
+  </div>
+  <nav class="flex-1 py-4 space-y-0.5">
+    <a class="nav-item nav-active" href="./donor_node_mission_control.html">
+      <span class="material-symbols-outlined">dashboard</span>Dashboard
+    </a>
+    <a class="nav-item" href="./donor_profile_account_management.html">
+      <span class="material-symbols-outlined">manage_accounts</span>Profile
+    </a>
+  </nav>
+  <div class="px-4 py-4 border-t border-[#e2bebf]">
+    <button class="w-full py-3 bg-[#e93d5d] text-white text-[12px] mono font-semibold tracking-wider flex items-center justify-center gap-2 hover:bg-[#e93d5d] transition-colors rounded">
+      <span class="material-symbols-outlined" style="font-size:16px">emergency</span>EMERGENCY REQUEST
+    </button>
+    <a class="flex items-center gap-2 mt-3 px-2 py-2 text-[#64748b] hover:text-[#2d3748] mono text-[11px] transition-colors" href="#">
+      <span class="material-symbols-outlined" style="font-size:16px">logout</span>Log Out
+    </a>
+  </div>
+</aside>
+
+<!-- Main -->
+<div class="flex-1 ml-64 flex flex-col overflow-hidden">
+  <!-- Top Header -->
+  <header class="h-14 bg-white border-b border-[#e2bebf] px-8 flex items-center justify-between flex-shrink-0 sticky top-0 z-40">
+    <div>
+      <h2 class="text-[18px] font-bold text-[#2d3748] tracking-tight">Donor Dashboard</h2>
+      <p class="text-[11px] text-[#64748b]">Welcome back, Guardian-704</p>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="p-2 text-[#64748b] hover:bg-[#fce8eb] rounded transition-colors">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="p-2 text-[#64748b] hover:bg-[#fce8eb] rounded transition-colors">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+      <div class="w-px h-6 bg-[#e2bebf]"></div>
+      <div class="flex items-center gap-2">
+        <div class="text-right">
+          <p class="mono text-[11px] font-semibold text-[#2d3748]">GUARDIAN-704</p>
+          <p class="mono text-[10px] text-[#64748b]">O- NEGATIVE · UNIVERSAL HERO</p>
+        </div>
+        <img class="w-9 h-9 rounded-full border-2 border-[#e93d5d] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDs7RdnEy5Yl_S1ANE1W3YRBHdwza9jKgTguQiWGkTUqfWlQhEkE-gxXNCpp0DaEd6WT0xVZucGrnUjErzUiYDkIy6Osf8Ofsa6QSIq-Of8Vp0XhQ7JGpHCLd8hnY6JLJ_6CjbYif7xlyqiKRPFTjr-MAd4BlcYEh4NOmHLnuL800u80kwaBDDs59tW28yOU0gLCAGquWXC2ZaQORAJXDXrrRBwTI_8MbrrQS21wtDlOOfiiqIc2aJtS8Li67Ks_FZrbzJSV-fPJb9" alt="Profile"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="flex-1 overflow-y-auto scrollbar p-8">
+    <!-- Stat Cards Row -->
+    <div class="grid grid-cols-3 gap-5 mb-8">
+      <!-- Reliability -->
+      <div class="card p-6 flex items-center gap-5">
+        <div class="relative w-20 h-20 flex-shrink-0">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="33" fill="none" stroke="#fce8eb" stroke-width="7"/>
+            <circle cx="40" cy="40" r="33" fill="none" stroke="#e93d5d" stroke-width="7" stroke-dasharray="207" stroke-dashoffset="21" stroke-linecap="round"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-xl font-extrabold text-[#2d3748]">92</span>
+            <span class="mono text-[9px] text-[#64748b] uppercase tracking-wider">Score</span>
+          </div>
+        </div>
+        <div>
+          <p class="mono text-[10px] text-[#64748b] uppercase tracking-widest mb-1">Reliability Rating</p>
+          <p class="text-[13px] text-[#2d3748] leading-snug">Top 5% of network donors</p>
+        </div>
+      </div>
+      <!-- Next Eligible -->
+      <div class="card p-6 flex items-center gap-5">
+        <div class="w-12 h-12 rounded-lg bg-[#fce8eb] flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-[#e93d5d]" style="font-size:24px">calendar_today</span>
+        </div>
+        <div>
+          <p class="mono text-[10px] text-[#64748b] uppercase tracking-widest mb-1">Next Eligible Window</p>
+          <p class="text-[22px] font-extrabold text-[#2d3748]">12 Days</p>
+          <p class="text-[11px] text-[#64748b]">Next: Oct 24, 2024</p>
+        </div>
+      </div>
+      <!-- Total Donations -->
+      <div class="card p-6 flex items-center gap-5">
+        <div class="w-12 h-12 rounded-lg bg-[#fce8eb] flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-[#e93d5d]" style="font-size:24px">favorite</span>
+        </div>
+        <div>
+          <p class="mono text-[10px] text-[#64748b] uppercase tracking-widest mb-1">Total Donations</p>
+          <p class="text-[28px] font-extrabold text-[#2d3748]">2</p>
+          <p class="text-[11px] text-[#64748b]">Lifetime contribution</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Availability Toggle Card -->
+    <div class="card p-6 mb-8 border-l-4 border-l-[#e93d5d]">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-[15px] font-bold text-[#2d3748] mb-1">Availability Protocol</h3>
+          <p class="text-[12px] text-[#64748b]">Switch to 'Mobilizable' to be contacted for emergency life-saving windows.</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <p class="mono text-[11px] font-bold text-[#2d3748]" id="availability-status">MOBILIZABLE</p>
+            <p class="mono text-[10px] text-[#64748b]">Ready for immediate response</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="availability-toggle" class="sr-only peer" checked/>
+            <div class="w-12 h-6 bg-[#fce8eb] rounded-full peer peer-checked:bg-[#e93d5d] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-6"></div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Banner -->
+    <div class="bg-[#e93d5d] text-white p-5 rounded-lg flex items-center gap-4 mb-8">
+      <span class="material-symbols-outlined" style="font-size:28px">priority_high</span>
+      <div>
+        <p class="font-bold text-[14px]">Critical Shortage: O- Negative</p>
+        <p class="text-[12px] opacity-90">Your blood type is in high demand at Central Pulse Hub. Consider early screening today.</p>
+      </div>
+    </div>
+
+    <!-- Bottom Grid -->
+    <div class="grid grid-cols-3 gap-5">
+      <!-- Partner Banks -->
+      <div class="col-span-2 space-y-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-[15px] font-bold text-[#2d3748]">Partner Blood Banks</h3>
+          <a href="#" class="mono text-[11px] text-[#e93d5d] flex items-center gap-1 hover:underline">View Map <span class="material-symbols-outlined" style="font-size:14px">map</span></a>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="card overflow-hidden group">
+            <div class="h-32 bg-[#fce8eb] relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7CKf08Xr7Ro2MazKI3lxyGhX3Z2lnnyudSBwryUmH2hR7Tn079lHY8x5VgktmlzhoTwe0-kzI-igiMUImiyD-ONlqyTWVgloSjD23VOTjE7XW8vUgEXwMXdYKZSlCq2aKvNnxyqpesrUqEFBAQF523SJfnVtLf0i0u7OJNrU2lLEs1ghDyks5ULS0Lld36IVAEF2BZnfSiz6rO1rJxySpOkW_f9HKf3FRgMnUXRIRgYpBRAgt8leq4dE7zeU6RlwR2l5kZ2t0n13V" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Central Pulse Hub"/>
+              <div class="absolute top-2 right-2 bg-[#e93d5d] text-white px-2 py-0.5 rounded mono text-[10px] font-bold">3.2 KM</div>
+            </div>
+            <div class="p-4">
+              <h4 class="text-[14px] font-bold text-[#2d3748]">Central Pulse Hub</h4>
+              <p class="text-[12px] text-[#64748b] mb-3">402 Medical Plaza, Downtown</p>
+              <button class="w-full py-2 border-2 border-[#e93d5d] text-[#e93d5d] hover:bg-[#e93d5d] hover:text-white transition-all mono text-[11px] font-semibold rounded tracking-wide">BOOK APPOINTMENT</button>
+            </div>
+          </div>
+          <div class="card overflow-hidden group">
+            <div class="h-32 bg-[#fce8eb] relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOB0rqeFVQuRgGCidlIMRcjb4QSYr2VSoBWyxwplqiY6XLOd9mdZTjkJQkLJ_phDVJjDWP39foLsU4nQ2XlZvaq1dsHkwr5kDCptx-LWysLUtnAzHUolJtx26mmJhi9xUwksyBo458esQJ2I5GF7tpDKXvxOdE1bYNBSgQ9kY_RTrvHijst0C3gYCAcAY7tgV1vsl5aheJ374TZKeYJ1nX0Rv6B53s6_hU2VkIBTeztzQLoQk1X4CkhThtyf-DWkPEhi_TWUgRE3wC" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Guardian Clinic"/>
+              <div class="absolute top-2 right-2 bg-[#e93d5d] text-white px-2 py-0.5 rounded mono text-[10px] font-bold">5.8 KM</div>
+            </div>
+            <div class="p-4">
+              <h4 class="text-[14px] font-bold text-[#2d3748]">Guardian Clinic</h4>
+              <p class="text-[12px] text-[#64748b] mb-3">88 North Star Dr.</p>
+              <button class="w-full py-2 border-2 border-[#e93d5d] text-[#e93d5d] hover:bg-[#e93d5d] hover:text-white transition-all mono text-[11px] font-semibold rounded tracking-wide">BOOK APPOINTMENT</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Impact Timeline -->
+      <div class="card flex flex-col">
+        <div class="p-4 border-b border-[#e2bebf]">
+          <p class="mono text-[11px] font-bold text-[#e93d5d] uppercase tracking-widest">Recent Impact</p>
+        </div>
+        <div class="flex-1 overflow-y-auto scrollbar p-5 space-y-6 relative">
+          <div class="absolute left-7 top-8 bottom-8 w-px bg-[#e2bebf]"></div>
+          <div class="relative pl-8">
+            <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-[#e93d5d] border-2 border-white ring-2 ring-[#e2bebf]"></div>
+            <div class="flex justify-between items-start mb-0.5">
+              <p class="text-[12px] font-bold text-[#2d3748]">Emergency Response</p>
+              <span class="mono text-[10px] font-bold text-[#e93d5d]">SEP 12</span>
+            </div>
+            <p class="text-[11px] text-[#64748b]">450ml Whole Blood to Pediatric Trauma Center.</p>
+          </div>
+          <div class="relative pl-8">
+            <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-[#e2bebf] border-2 border-white"></div>
+            <div class="flex justify-between items-start mb-0.5">
+              <p class="text-[12px] font-bold text-[#2d3748]">Scheduled Donation</p>
+              <span class="mono text-[10px] text-[#64748b]">JUL 28</span>
+            </div>
+            <p class="text-[11px] text-[#64748b]">Regular maintenance donation at Guardian Clinic.</p>
+          </div>
+          <div class="relative pl-8">
+            <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-[#e2bebf] border-2 border-white"></div>
+            <div class="flex justify-between items-start mb-0.5">
+              <p class="text-[12px] font-bold text-[#2d3748]">Emergency Response</p>
+              <span class="mono text-[10px] text-[#64748b]">JUN 05</span>
+            </div>
+            <p class="text-[11px] text-[#64748b]">Urgent Night Operations. Impact: 1 Life Saved.</p>
+          </div>
+        </div>
+        <div class="p-4 border-t border-[#e2bebf] text-center">
+          <a href="#" class="mono text-[11px] text-[#e93d5d] hover:underline font-semibold">Download Full Report</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  document.getElementById('availability-toggle').addEventListener('change', (e) => {
+    document.getElementById('availability-status').textContent = e.target.checked ? 'MOBILIZABLE' : 'NON-ACTIVE';
+  });
+</script>
+</body>
+</html>
+

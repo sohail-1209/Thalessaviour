@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thalessaviour | NGO/BB — Approve Requests</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><style id="bw-global">/* ===== Thalessaviour Global Design System ===== */*, *::before, *::after { box-sizing: border-box; }body { font-family: 'Inter', sans-serif !important; }.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }/* Sidebar uniform width & style */aside.w-64, aside[class*="w-64"] {  width: 256px !important;  background: #fee2e2 !important;  border-right: 1px solid #e2bebf !important;}/* Nav active state — standardized */aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {  background: #fecdd3 !important;  color: #2d3748 !important;  border-right: 3px solid #e93d5d !important;  font-weight: 600 !important;}/* Scrollbar uniform */::-webkit-scrollbar { width: 4px; }::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }/* Card uniform */.hf-card, .card-bw {  background: #ffffff;  border: 1px solid #e2bebf;  border-radius: 8px;}/* Header height consistency */header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {  height: 56px !important;  background: #ffffff !important;  border-bottom: 1px solid #e2bebf !important;}/* Primary color anchors */:root {  --bw-primary: #e93d5d;  --bw-primary-container: #e93d5d;  --bw-surface-low: #fee2e2;  --bw-outline: #e2bebf;  --bw-on-surface: #2d3748;  --bw-on-surface-variant: #64748b;}</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  * { font-family: 'Inter', sans-serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; font-size: 20px; }
+  .nav-active { background: #fecdd3; color: #2d3748; border-right: 3px solid #e93d5d; font-weight: 600; }
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 20px; font-size: 12px; line-height: 16px; letter-spacing: 0.05em; font-family: 'JetBrains Mono', monospace; color: #64748b; transition: background 0.15s, color 0.15s; text-decoration: none; }
+  .nav-item:hover:not(.nav-active) { background: #fcddde; color: #2d3748; }
+  .scrollbar::-webkit-scrollbar { width: 4px; } .scrollbar::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }
+  .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; }
+  .status-pending { background: #fff3cd; color: #856404; }
+  .status-approved { background: #d1e7dd; color: #0f5132; }
+  .status-rejected { background: #f8d7da; color: #842029; }
+  .pulse-dot { position: relative; display: inline-flex; width: 8px; height: 8px; border-radius: 50%; background: #e93d5d; }
+  .pulse-dot::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #e93d5d; animation: pr 2s infinite; opacity: 0; }
+  @keyframes pr { 0%{transform:scale(0.8);opacity:0.6}100%{transform:scale(2.2);opacity:0} }
+  .req-row { cursor: pointer; transition: background 0.15s; }
+  .req-row:hover { background: #fdf5f6; }
+  .req-row.selected { background: #fce8eb; }
+</style>
+</head>
+<body class="bg-[#fdf5f6] text-[#2d3748] flex h-screen overflow-hidden">
+
+<!-- Sidebar -->
+<aside class="w-64 h-screen fixed left-0 top-0 bg-[#fee2e2] border-r border-[#e2bebf] flex flex-col z-50">
+  <div class="px-6 py-6 border-b border-[#e2bebf]">
+    <h1 class="text-[18px] font-extrabold text-[#e93d5d] tracking-tight">Thalessaviour</h1>
+    <p class="mono text-[10px] text-[#64748b] tracking-widest uppercase mt-1">NGO / Blood Bank</p>
+  </div>
+  <nav class="flex-1 py-4 space-y-0.5">
+    <a class="nav-item" href="./organization_command_center_infrastructure_sync.html">
+      <span class="material-symbols-outlined">dashboard</span>Dashboard
+    </a>
+    <a class="nav-item" href="./organization_dataset_management_sync_hub.html">
+      <span class="material-symbols-outlined">inventory_2</span>Dataset
+    </a>
+    <a class="nav-item nav-active" href="./ngo_blood_bank_request_command_center.html">
+      <span class="material-symbols-outlined">bloodtype</span>Approve Requests
+    </a>
+  </nav>
+  <div class="px-4 py-4 border-t border-[#e2bebf]">
+    <a class="flex items-center gap-2 px-2 py-2 text-[#64748b] hover:text-[#2d3748] mono text-[11px] transition-colors" href="#">
+      <span class="material-symbols-outlined" style="font-size:16px">logout</span>Log Out
+    </a>
+  </div>
+</aside>
+
+<!-- Main -->
+<div class="flex-1 ml-64 flex flex-col overflow-hidden">
+  <!-- Header -->
+  <header class="h-14 bg-white border-b border-[#e2bebf] px-8 flex items-center justify-between flex-shrink-0 sticky top-0 z-40">
+    <div>
+      <h2 class="text-[18px] font-bold text-[#2d3748] tracking-tight">Volunteer Request Approval</h2>
+      <p class="text-[11px] text-[#64748b]">Review and approve blood requests submitted by volunteers</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1.5 bg-[#fce8eb] px-3 py-1 rounded">
+        <span class="pulse-dot"></span>
+        <span class="mono text-[10px] text-[#64748b] tracking-wide">SYSTEM STABLE</span>
+      </div>
+      <button class="p-2 text-[#64748b] hover:bg-[#fce8eb] rounded transition-colors">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <div class="w-px h-6 bg-[#e2bebf]"></div>
+      <div class="flex items-center gap-2">
+        <div class="text-right">
+          <p class="mono text-[11px] font-semibold">NGO ADMIN</p>
+          <p class="mono text-[10px] text-[#64748b]">BLOOD BANK OPS</p>
+        </div>
+        <div class="w-9 h-9 rounded-full bg-[#e93d5d] flex items-center justify-center text-white font-bold text-[12px]">BB</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="flex-1 overflow-y-auto scrollbar p-8">
+    <!-- Stats Row -->
+    <div class="grid grid-cols-4 gap-5 mb-8">
+      <div class="bg-white border border-[#e2bebf] rounded-lg p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-[#e93d5d]"></div>
+        <p class="mono text-[10px] text-[#64748b] uppercase tracking-widest mb-2">Pending Review</p>
+        <p class="text-[28px] font-extrabold text-[#e93d5d] leading-none">7</p>
+        <p class="mono text-[10px] text-[#64748b] mt-1">Awaiting your action</p>
+      </div>
+      <div class="bg-white border border-[#e2bebf] rounded-lg p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-[#0f5132]"></div>
+        <p class="mono text-[10px] text-[#64748b] uppercase tracking-widest mb-2">Approved Today</p>
+        <p class="text-[28px] font-extrabold text-[#0f5132] leading-none">18</p>
+        <p class="mono text-[10px] text-[#64748b] mt-1">Dispatched</p>
+      </div>
+      <div class="bg-white border border-[#e2bebf] rounded-lg p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-[#64748b]"></div>
+        <p class="mono text-[10px] text-[#64748b] uppercase tracking-widest mb-2">Stock Level</p>
+        <p class="text-[28px] font-extrabold text-[#64748b] leading-none">74%</p>
+        <p class="mono text-[10px] text-[#64748b] mt-1">Inventory capacity</p>
+      </div>
+      <div class="bg-white border border-[#e2bebf] rounded-lg p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-[#64748b]"></div>
+        <p class="mono text-[10px] text-[#64748b] uppercase tracking-widest mb-2">Rejected Today</p>
+        <p class="text-[28px] font-extrabold text-[#64748b] leading-none">2</p>
+        <p class="mono text-[10px] text-[#64748b] mt-1">Returned to volunteer</p>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-12 gap-6">
+      <!-- Requests Table -->
+      <div class="col-span-7">
+        <div class="bg-white border border-[#e2bebf] rounded-lg overflow-hidden">
+          <div class="px-6 py-4 border-b border-[#e2bebf] bg-[#fee2e2] flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#e93d5d]">pending_actions</span>
+              <h3 class="mono text-[12px] font-bold uppercase tracking-wider">Volunteer Requests Queue</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <select class="border border-[#e2bebf] bg-[#fdf5f6] rounded px-2 py-1 mono text-[10px] text-[#64748b] outline-none">
+                <option>All Requests</option>
+                <option>Pending Only</option>
+                <option>Urgent Only</option>
+              </select>
+              <button class="p-1 hover:bg-[#fce8eb] rounded transition-colors text-[#64748b]">
+                <span class="material-symbols-outlined" style="font-size:18px">refresh</span>
+              </button>
+            </div>
+          </div>
+          <table class="w-full text-left">
+            <thead>
+              <tr class="border-b border-[#e2bebf] bg-[#fdf5f6]">
+                <th class="px-4 py-3 mono text-[10px] uppercase tracking-wider text-[#64748b]">Req ID</th>
+                <th class="px-4 py-3 mono text-[10px] uppercase tracking-wider text-[#64748b]">Volunteer</th>
+                <th class="px-4 py-3 mono text-[10px] uppercase tracking-wider text-[#64748b]">Blood</th>
+                <th class="px-4 py-3 mono text-[10px] uppercase tracking-wider text-[#64748b]">Destination</th>
+                <th class="px-4 py-3 mono text-[10px] uppercase tracking-wider text-[#64748b]">Priority</th>
+                <th class="px-4 py-3 mono text-[10px] uppercase tracking-wider text-[#64748b]">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#e2bebf]" id="reqTable">
+              <tr class="req-row selected" onclick="selectReq(this,'REQ-8821','VOL-8241','A−','St. Jude Trauma','URGENT','Patient in critical need, local donor match failed. Requires immediate courier dispatch.')">
+                <td class="px-4 py-4 mono text-[11px] font-bold text-[#e93d5d]">REQ-8821</td>
+                <td class="px-4 py-4 mono text-[11px]">VOL-8241</td>
+                <td class="px-4 py-4"><span class="px-2 py-0.5 border border-[#e93d5d] text-[#e93d5d] mono text-[10px] rounded">A−</span></td>
+                <td class="px-4 py-4 text-[12px]">St. Jude Trauma</td>
+                <td class="px-4 py-4"><span class="mono text-[10px] font-bold text-[#e93d5d]">● URGENT</span></td>
+                <td class="px-4 py-4"><span class="status-badge status-pending">PENDING</span></td>
+              </tr>
+              <tr class="req-row" onclick="selectReq(this,'REQ-8822','VOL-3312','O+','Central Oncology','STANDARD','Routine platelet replenishment for Ward B. Delivery needed within 4h window.')">
+                <td class="px-4 py-4 mono text-[11px] font-bold text-[#e93d5d]">REQ-8822</td>
+                <td class="px-4 py-4 mono text-[11px]">VOL-3312</td>
+                <td class="px-4 py-4"><span class="px-2 py-0.5 border border-[#64748b] text-[#64748b] mono text-[10px] rounded">O+</span></td>
+                <td class="px-4 py-4 text-[12px]">Central Oncology</td>
+                <td class="px-4 py-4"><span class="mono text-[10px] font-bold text-[#64748b]">● STANDARD</span></td>
+                <td class="px-4 py-4"><span class="status-badge status-pending">PENDING</span></td>
+              </tr>
+              <tr class="req-row" onclick="selectReq(this,'REQ-8823','VOL-9905','B+','Metro General','URGENT','OR blood supply low during surgery. Urgent fulfillment for ongoing procedure.')">
+                <td class="px-4 py-4 mono text-[11px] font-bold text-[#e93d5d]">REQ-8823</td>
+                <td class="px-4 py-4 mono text-[11px]">VOL-9905</td>
+                <td class="px-4 py-4"><span class="px-2 py-0.5 border border-[#e93d5d] text-[#e93d5d] mono text-[10px] rounded">B+</span></td>
+                <td class="px-4 py-4 text-[12px]">Metro General</td>
+                <td class="px-4 py-4"><span class="mono text-[10px] font-bold text-[#e93d5d]">● URGENT</span></td>
+                <td class="px-4 py-4"><span class="status-badge status-pending">PENDING</span></td>
+              </tr>
+              <tr class="req-row" onclick="selectReq(this,'REQ-8824','VOL-4112','AB−','Children Hub','ROUTINE','Scheduled plasma donation coordination. Node capacity available.')">
+                <td class="px-4 py-4 mono text-[11px] font-bold text-[#e93d5d]">REQ-8824</td>
+                <td class="px-4 py-4 mono text-[11px]">VOL-4112</td>
+                <td class="px-4 py-4"><span class="px-2 py-0.5 border border-[#64748b] text-[#64748b] mono text-[10px] rounded">AB−</span></td>
+                <td class="px-4 py-4 text-[12px]">Children's Hub</td>
+                <td class="px-4 py-4"><span class="mono text-[10px] font-bold text-[#64748b]">● ROUTINE</span></td>
+                <td class="px-4 py-4"><span class="status-badge status-approved">APPROVED</span></td>
+              </tr>
+              <tr class="req-row" onclick="selectReq(this,'REQ-8820','VOL-2201','O−','North Wing ICU','URGENT','Emergency surgery. O- critical shortage, patient cannot wait.')">
+                <td class="px-4 py-4 mono text-[11px] font-bold text-[#e93d5d]">REQ-8820</td>
+                <td class="px-4 py-4 mono text-[11px]">VOL-2201</td>
+                <td class="px-4 py-4"><span class="px-2 py-0.5 border border-[#e93d5d] text-[#e93d5d] mono text-[10px] rounded">O−</span></td>
+                <td class="px-4 py-4 text-[12px]">North Wing ICU</td>
+                <td class="px-4 py-4"><span class="mono text-[10px] font-bold text-[#e93d5d]">● URGENT</span></td>
+                <td class="px-4 py-4"><span class="status-badge status-rejected">REJECTED</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Approval Panel (RIGHT) -->
+      <div class="col-span-5">
+        <div class="bg-white border border-[#e2bebf] rounded-lg overflow-hidden" id="approvalPanel">
+          <div class="px-6 py-4 border-b border-[#e2bebf] bg-[#fee2e2] flex items-center justify-between">
+            <span class="mono text-[12px] font-bold uppercase tracking-wider">Review Request</span>
+            <span class="status-badge status-pending" id="panelBadge">PENDING</span>
+          </div>
+          <div class="p-6 space-y-5">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="mono text-[10px] text-[#64748b] uppercase tracking-widest">Request ID</p>
+                <p class="mono text-[16px] font-bold text-[#e93d5d]" id="panelId">REQ-8821</p>
+              </div>
+              <div class="text-right">
+                <p class="mono text-[10px] text-[#64748b] uppercase tracking-widest">Volunteer</p>
+                <p class="mono text-[13px] font-semibold" id="panelVol">VOL-8241</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-[#fdf5f6] border border-[#e2bebf] rounded p-3">
+                <p class="mono text-[10px] text-[#64748b] mb-1">BLOOD TYPE</p>
+                <p class="mono text-[18px] font-extrabold text-[#e93d5d]" id="panelBlood">A−</p>
+              </div>
+              <div class="bg-[#fdf5f6] border border-[#e2bebf] rounded p-3">
+                <p class="mono text-[10px] text-[#64748b] mb-1">DESTINATION</p>
+                <p class="mono text-[12px] font-bold" id="panelDest">St. Jude Trauma</p>
+              </div>
+            </div>
+
+            <div>
+              <p class="mono text-[10px] text-[#64748b] uppercase tracking-widest mb-2">Volunteer Note</p>
+              <div class="bg-[#fee2e2] border border-[#fecdd3] rounded p-3 text-[12px] italic text-[#2d3748] leading-relaxed" id="panelNote">
+                "Patient in critical need, local donor match failed. Requires immediate courier dispatch."
+              </div>
+            </div>
+
+            <div>
+              <p class="mono text-[10px] text-[#64748b] uppercase tracking-widest mb-2">NGO / Blood Bank Response Note</p>
+              <textarea id="ngoNote" class="w-full bg-[#fdf5f6] border border-[#e2bebf] rounded p-3 mono text-[11px] text-[#2d3748] h-20 resize-none outline-none focus:border-[#e93d5d]" placeholder="Add reason for approval or rejection (optional)..."></textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2 pt-2">
+              <button onclick="approveReq()" class="w-full py-3 bg-[#0f5132] text-white mono text-[11px] font-bold tracking-wider hover:brightness-110 transition-all rounded flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined" style="font-size:16px">check_circle</span>APPROVE & DISPATCH
+              </button>
+              <button onclick="rejectReq()" class="w-full py-3 bg-white border border-[#e93d5d] text-[#e93d5d] mono text-[11px] font-bold tracking-wider hover:bg-[#fff0f2] transition-all rounded flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined" style="font-size:16px">cancel</span>REJECT REQUEST
+              </button>
+              <button class="w-full py-2.5 bg-[#fdf5f6] border border-[#e2bebf] text-[#64748b] mono text-[11px] hover:bg-[#fce8eb] transition-all rounded flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined" style="font-size:16px">rocket_launch</span>ESCALATE TO REGIONAL HUB
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-[#e2bebf]">
+              <p class="mono text-[10px] text-[#64748b] text-center">Approval triggers automatic volunteer notification and dispatch coordination.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 right-6 text-white px-5 py-3 rounded-lg shadow-lg mono text-[11px] font-semibold flex items-center gap-2 translate-y-20 opacity-0 transition-all duration-300 z-50 bg-[#0f5132]" id="toast">
+  <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">check_circle</span>
+  <span id="toastMsg">REQUEST APPROVED</span>
+</div>
+
+<script>
+let selectedRow = document.querySelector('.req-row.selected');
+
+function selectReq(row, id, vol, blood, dest, priority, note) {
+  document.querySelectorAll('.req-row').forEach(r => r.classList.remove('selected'));
+  row.classList.add('selected');
+  selectedRow = row;
+  document.getElementById('panelId').textContent = id;
+  document.getElementById('panelVol').textContent = vol;
+  document.getElementById('panelBlood').textContent = blood;
+  document.getElementById('panelDest').textContent = dest;
+  document.getElementById('panelNote').textContent = '"' + note + '"';
+  document.getElementById('ngoNote').value = '';
+  const badge = document.getElementById('panelBadge');
+  badge.textContent = 'PENDING';
+  badge.className = 'status-badge status-pending';
+}
+
+function showToast(msg, color) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.style.background = color;
+  toast.classList.remove('translate-y-20','opacity-0');
+  toast.classList.add('translate-y-0','opacity-100');
+  setTimeout(() => { toast.classList.add('translate-y-20','opacity-0'); toast.classList.remove('translate-y-0','opacity-100'); }, 3000);
+}
+
+function approveReq() {
+  if (!selectedRow) return;
+  const badge = selectedRow.querySelector('.status-badge');
+  badge.textContent = 'APPROVED';
+  badge.className = 'status-badge status-approved';
+  const panelBadge = document.getElementById('panelBadge');
+  panelBadge.textContent = 'APPROVED';
+  panelBadge.className = 'status-badge status-approved';
+  showToast('✓ REQUEST APPROVED — Volunteer notified', '#0f5132');
+}
+
+function rejectReq() {
+  if (!selectedRow) return;
+  const badge = selectedRow.querySelector('.status-badge');
+  badge.textContent = 'REJECTED';
+  badge.className = 'status-badge status-rejected';
+  const panelBadge = document.getElementById('panelBadge');
+  panelBadge.textContent = 'REJECTED';
+  panelBadge.className = 'status-badge status-rejected';
+  showToast('REQUEST REJECTED — Volunteer notified', '#842029');
+}
+</script>
+</body>
+</html>
+

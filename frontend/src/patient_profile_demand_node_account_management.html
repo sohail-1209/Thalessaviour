@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Profile Settings | Thalessaviour</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><style id="bw-global">/* ===== Thalessaviour Global Design System ===== */*, *::before, *::after { box-sizing: border-box; }body { font-family: 'Inter', sans-serif !important; }.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }/* Sidebar uniform width & style */aside.w-64, aside[class*="w-64"] {  width: 256px !important;  background: #fee2e2 !important;  border-right: 1px solid #e2bebf !important;}/* Nav active state — standardized */aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {  background: #fee2e2 !important;  color: #64748b !important;  border-right: 3px solid #e93d5d !important;  font-weight: 600 !important;}/* Scrollbar uniform */::-webkit-scrollbar { width: 4px; }::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }/* Card uniform */.hf-card, .card-bw {  background: #ffffff;  border: 1px solid #e2bebf;  border-radius: 8px;}/* Header height consistency */header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {  height: 56px !important;  background: #ffffff !important;  border-bottom: 1px solid #e2bebf !important;}/* Primary color anchors */:root {  --bw-primary: #e93d5d;  --bw-primary-container: #e93d5d;  --bw-surface-low: #fee2e2;  --bw-outline: #e2bebf;  --bw-on-surface: #2d3748;  --bw-on-surface-variant: #64748b;}</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-primary": "#ffffff", "secondary-fixed": "#d9e3f8", "secondary-container": "#fee2e2", "primary-fixed-dim": "#ffb2b8", "on-secondary-fixed-variant": "#3d4758", "inverse-primary": "#ffb2b8", "on-tertiary": "#ffffff", "outline-variant": "#e2bebf", "surface-dim": "#fee2e2", "inverse-surface": "#2d3748", background: "#fff8f8", "surface-container-highest": "#fee2e2", outline: "#64748b", "on-tertiary-container": "#e9cece", "on-primary-container": "#ffc7ca", "tertiary-container": "#6b5757", primary: "#e93d5d", "on-surface": "#2d3748", "inverse-on-surface": "#eaf1ff", "surface-tint": "#ba143e", "primary-fixed": "#ffdadb", "on-surface-variant": "#64748b", "on-primary-fixed": "#e93d5d", "on-background": "#2d3748", "tertiary-fixed-dim": "#dbc0c0", "surface-container": "#fee2e2", "on-error-container": "#93000a", "surface-bright": "#fff8f8", secondary: "#64748b", "surface-container-lowest": "#ffffff", error: "#ba1a1a", "on-tertiary-fixed-variant": "#554242", "on-secondary-fixed": "#2d3748", "error-container": "#ffdad6", "primary-container": "#e93d5d", "on-error": "#ffffff", "surface-container-high": "#fee2e2", "on-tertiary-fixed": "#261818", "surface-container-low": "#fee2e2", tertiary: "#64748b", "tertiary-fixed": "#f8dcdc", "on-primary-fixed-variant": "#e93d5d", "on-secondary": "#ffffff", "secondary-fixed-dim": "#bdc7dc", surface: "#fff8f8", "surface-variant": "#fee2e2", "on-secondary-container": "#64748b"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"max-width": "1440px", unit: "4px", "margin-mobile": "1rem", "margin-desktop": "48px", gutter: "1.5rem", "stack-sm": "0.5rem", "stack-md": "1rem", "container-max": "1280px", "stack-lg": "2rem"}, fontFamily: {"label-mono": ["JetBrains Mono"], display: ["Inter"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "body-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-md": ["Inter"], headline: ["Inter"], body: ["Inter"], label: ["Inter"], "body-md": ["Inter"], "label-bold": ["Inter"], "display-lg-mobile": ["Inter"], caption: ["Inter"], "display-lg": ["Inter"]}, fontSize: {"label-mono": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], display: ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "700"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-bold": ["14px", {lineHeight: "20px", fontWeight: "600"}], "display-lg-mobile": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800"}], caption: ["12px", {lineHeight: "16px", fontWeight: "500"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(15, 17, 21, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #1F2937;
+        }
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #ffb4ab;
+            border-radius: 50%;
+            position: relative;
+        }
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ffb4ab;
+            border-radius: 50%;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(.33); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0e0e11; }
+        ::-webkit-scrollbar-thumb { background: #353438; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-lg">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="font-label-mono text-headline-md font-bold tracking-tighter text-primary">Thalessaviour</span>
+<div class="h-4 w-[1px] bg-outline-variant"></div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">INFRASTRUCTURE CORE v4.2</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant hover:text-on-surface font-label-mono text-label-mono transition-colors" href="./patient_journey_clinical_logistics_sync.html">Dashboard</a>
+<a class="text-[#e93d5d] border-b-2 border-[#e93d5d] pb-1 font-label-mono text-label-mono" href="./patient_profile_demand_node_account_management.html">Profile</a>
+</nav>
+<div class="flex items-center gap-gutter">
+<div class="relative group">
+<input class="bg-surface-container-low border border-outline-variant rounded-DEFAULT px-4 py-1.5 text-label-mono font-label-mono focus:outline-none focus:border-primary transition-all w-64" placeholder="Search logistics node..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 flex flex-col py-8 bg-surface-container-low border-r border-outline-variant z-40">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-container-highest overflow-hidden">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY6LsPUWyVTe0kdjHDDpM9xWkM2tezijnEpsrxM0iyp_v94fFm5zWvp3ymBOFx62Qi6WADnMRb3j311kTTgM0y_Hr1q54hK1j-C1D3A4ugC1nizohw6n0gA3ACyUnMseopuRZGMcGNbC0nuFijCfsMViHyJZVAEFjWmqIUkas8wfHsX4Qg3RVPch0R_SrBvNVg-s4hTsHuBgT_NqccYSUs-xXZWWdmEPvheowg3k3H1xLauI1En7VJUu28CR_xEU08afap2lfviiRu"/>
+</div>
+<div>
+<h3 class="text-label-mono font-bold text-primary">Thalessaviour</h3>
+<p class="text-[10px] font-label-mono text-on-surface-variant">ID: 99283-X</p>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-4 px-2 py-1 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT">
+<div class="pulse-dot"></div>
+<span class="text-[10px] font-label-mono uppercase tracking-widest text-on-surface-variant">Network Sync Active</span>
+</div>
+</div>
+<nav class="flex-grow">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant font-label-mono text-label-mono hover:bg-surface-container-highest transition-all" href="./patient_journey_clinical_logistics_sync.html">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-6 py-3 text-[#e93d5d] bg-[#fecdd3] font-bold border-l-4 border-[#e93d5d] font-label-mono text-label-mono" href="./patient_profile_demand_node_account_management.html">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+                        Profile
+                    </a>
+</li>
+</ul>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 bg-primary text-on-primary font-label-mono text-[11px] font-bold tracking-widest uppercase rounded-DEFAULT hover:shadow-[0_0_15px_rgba(255,180,171,0.3)] transition-all active:scale-95">
+                Emergency Request
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-margin-desktop min-h-screen">
+<div class="max-w-max-width mx-auto">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Profile Configuration</h1>
+<p class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-tighter">Maintain technical accuracy for life-critical logistics matching.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant font-label-mono text-label-mono hover:text-primary transition-colors underline underline-offset-4">Discard Changes</button>
+<button class="px-8 py-3 bg-primary text-on-primary font-bold font-label-mono text-label-mono rounded-DEFAULT hover:shadow-lg transition-all">SAVE CHANGES</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Section 1: Personal Identity -->
+<div class="col-span-12 lg:col-span-8 p-8 rounded-DEFAULT relative overflow-hidden bg-surface-container-lowest border border-outline-variant shadow-sm">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary/20"></div>
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary" data-icon="fingerprint">fingerprint</span>
+<h2 class="font-headline-md text-headline-md">Personal Identity</h2>
+</div>
+<div class="grid grid-cols-2 gap-x-gutter gap-y-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase">Full Name</label>
+<input class="bg-surface-container-lowest border border-outline-variant p-3 font-body-lg text-on-surface focus:border-primary focus:ring-0 rounded-DEFAULT" type="text" value="Alex R."/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase">Mobile Number</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-mono">+1</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant p-3 pl-10 font-body-lg text-on-surface focus:border-primary focus:ring-0 rounded-DEFAULT" type="tel" value="555-0199-283"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase">Gender</label>
+<select class="bg-surface-container-lowest border border-outline-variant p-3 font-body-lg text-on-surface focus:border-primary focus:ring-0 rounded-DEFAULT appearance-none">
+<option>Male</option>
+<option>Female</option>
+<option>Non-binary</option>
+<option>Prefer not to say</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase">Pincode</label>
+<input class="bg-surface-container-lowest border border-outline-variant p-3 font-body-lg text-on-surface focus:border-primary focus:ring-0 rounded-DEFAULT" type="text" value="10001"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase">City</label>
+<input class="bg-surface-container-lowest border border-outline-variant p-3 font-body-lg text-on-surface focus:border-primary focus:ring-0 rounded-DEFAULT" type="text" value="New York"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase">Area</label>
+<input class="bg-surface-container-lowest border border-outline-variant p-3 font-body-lg text-on-surface focus:border-primary focus:ring-0 rounded-DEFAULT" type="text" value="Manhattan District"/>
+</div>
+</div>
+</div>
+<!-- Section 2: Clinical Requirements -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter bg-surface-container-lowest border border-outline-variant shadow-sm">
+<div class="p-8 rounded-DEFAULT flex-grow">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="medical_services">medical_services</span>
+<h2 class="font-headline-md text-headline-md">Clinical</h2>
+</div>
+<div class="mb-8">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase mb-4 block">Select Blood Group</label>
+<div class="grid grid-cols-4 gap-2">
+<button class="p-2 border border-outline-variant font-label-mono text-[11px] hover:border-primary transition-colors rounded-DEFAULT">O+</button>
+<button class="p-2 border-2 border-primary bg-primary-container text-on-primary-container font-bold font-label-mono text-[11px] rounded-DEFAULT">O-</button>
+<button class="p-2 border border-outline-variant font-label-mono text-[11px] hover:border-primary transition-colors rounded-DEFAULT">A+</button>
+<button class="p-2 border border-outline-variant font-label-mono text-[11px] hover:border-primary transition-colors rounded-DEFAULT">A-</button>
+<button class="p-2 border border-outline-variant font-label-mono text-[11px] hover:border-primary transition-colors rounded-DEFAULT">B+</button>
+<button class="p-2 border border-outline-variant font-label-mono text-[11px] hover:border-primary transition-colors rounded-DEFAULT">B-</button>
+<button class="p-2 border border-outline-variant font-label-mono text-[11px] hover:border-primary transition-colors rounded-DEFAULT">AB+</button>
+<button class="p-2 border border-outline-variant font-label-mono text-[11px] hover:border-primary transition-colors rounded-DEFAULT">AB-</button>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase">Last Transfusion</label>
+<input class="bg-surface-container-lowest border border-outline-variant p-3 font-body-lg text-on-surface focus:border-primary focus:ring-0 rounded-DEFAULT" type="date" value="2023-11-15"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-mono text-label-mono text-on-surface-variant uppercase">Quantity (Units)</label>
+<div class="flex items-center">
+<input class="w-full bg-surface-container-lowest border border-outline-variant p-3 font-body-lg text-on-surface focus:border-primary focus:ring-0 rounded-l-DEFAULT" type="number" value="2"/>
+<span class="bg-surface-container-high px-4 py-[13px] border border-l-0 border-outline-variant font-label-mono text-label-mono text-on-surface-variant rounded-r-DEFAULT">UNIT</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Account Security -->
+<div class="col-span-12 p-8 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant shadow-sm">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+<h2 class="font-headline-md text-headline-md">Infrastructure Security</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="flex flex-col gap-6">
+<div class="p-4 bg-surface-container-high/50 border border-outline-variant rounded-DEFAULT flex items-center justify-between">
+<div>
+<h4 class="font-headline-md text-body-lg font-bold">2FA Authentication</h4>
+<p class="text-on-surface-variant text-body-sm">Enhanced biometric &amp; token protection.</p>
+</div>
+<button class="px-6 py-2 border border-primary text-primary font-label-mono text-[10px] uppercase tracking-widest font-bold hover:bg-primary-container hover:text-on-primary-container transition-all rounded-DEFAULT">
+                                    Configure
+                                </button>
+</div>
+<div class="p-4 bg-surface-container-high/50 border border-outline-variant rounded-DEFAULT flex items-center justify-between">
+<div>
+<h4 class="font-headline-md text-body-lg font-bold">Network ID Recovery</h4>
+<p class="text-on-surface-variant text-body-sm">Hardware-based recovery keys.</p>
+</div>
+<button class="px-6 py-2 border border-outline text-on-surface font-label-mono text-[10px] uppercase tracking-widest font-bold hover:bg-on-surface hover:text-surface transition-all rounded-DEFAULT">
+                                    Update
+                                </button>
+</div>
+</div>
+<div class="space-y-6">
+<h4 class="font-label-mono text-label-mono text-on-surface-variant uppercase border-b border-outline-variant pb-2">Modify Access Credentials</h4>
+<div class="flex flex-col gap-2">
+<input class="bg-surface-container-lowest border border-outline-variant p-3 font-body-lg text-on-surface focus:border-primary focus:ring-0 rounded-DEFAULT" placeholder="Current Password" type="password"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<input class="bg-surface-container-lowest border border-outline-variant p-3 font-body-lg text-on-surface focus:border-primary focus:ring-0 rounded-DEFAULT" placeholder="New Password" type="password"/>
+<input class="bg-surface-container-lowest border border-outline-variant p-3 font-body-lg text-on-surface focus:border-primary focus:ring-0 rounded-DEFAULT" placeholder="Confirm New" type="password"/>
+</div>
+<p class="text-[11px] font-label-mono text-on-tertiary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                                HIPAA/GDPR standard: Minimum 12 characters, include hex fragments.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Decorative Imagery Card -->
+<div class="col-span-12 h-48 rounded-DEFAULT overflow-hidden relative group bg-surface-container-lowest border border-outline-variant shadow-sm">
+<img class="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-60 transition-all duration-700" data-alt="A high-tech digital medical command center dashboard displayed on a large glass screen. The interface is dark-themed with vibrant red and cyan data visualizations, pulse lines, and medical logistics maps. The atmosphere is professional, clinical, and authoritative, using a sophisticated dark color palette and clean typography to emphasize critical reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE3rrY06jW6OcIN69AhwsrvDd2fEfCAvvxXQna2PMcaXZ91rZQm9Iwgum6ve9Fciv0K9NVcOHYNbZoqz6WF3qGYrYg6e31NzYtu-1SVr7LDk12c3p9DdVM7OhSt8vf8eJr1nbL-g-SlUhYtmS4WZAUGh_tPTagEm2PNmtPQ2aR4YLYuW-XnFOmDycOqS4IkMqziwZjtiKa6YbtlHL1GcU9vxOeMa6hnujDkghSsT6yUrxUgWbmhEQcJ4uwOMeDtd6tt9GP1HotVuqz"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-6 left-8">
+<span class="font-label-mono text-[10px] text-primary uppercase tracking-[0.3em]">Network Status</span>
+<div class="flex items-center gap-2 mt-1">
+<div class="pulse-dot"></div>
+<p class="font-headline-md text-on-surface">OPERATIONAL PRECISION AT 99.9%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Spacing Hack -->
+<div class="h-margin-desktop md:hidden"></div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-gutter px-margin-desktop flex flex-col md:flex-row justify-between items-center opacity-60 bg-surface-container-lowest border-t border-outline-variant relative z-40">
+<div class="flex items-center gap-4 mb-4 md:mb-0">
+<span class="font-label-mono text-primary text-label-mono font-bold uppercase tracking-widest">Thalessaviour Logistics</span>
+<span class="text-on-surface-variant text-[10px] font-label-mono">|</span>
+<span class="text-on-surface-variant font-label-mono text-label-mono">CRITICAL RELIABILITY ASSURED.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-gutter">
+<a class="text-on-surface-variant font-label-mono text-label-mono hover:text-primary transition-colors hover:underline" href="#">HIPAA Compliance</a>
+<a class="text-on-surface-variant font-label-mono text-label-mono hover:text-primary transition-colors hover:underline" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-label-mono text-label-mono hover:text-primary transition-colors hover:underline" href="#">Network Status</a>
+<a class="text-on-surface-variant font-label-mono text-label-mono hover:text-primary transition-colors hover:underline" href="#">API Docs</a>
+</div>
+<div class="mt-4 md:mt-0 text-on-surface-variant font-label-mono text-label-mono uppercase tracking-tighter">
+            © 2024 Thalessaviour LOGISTICS. 
+        </div>
+</footer>
+<script>
+        // Micro-interaction for blood group selection
+        document.querySelectorAll('button.border-outline-variant').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Simplified UI toggle for demo
+                const isSelected = this.classList.contains('bg-primary-container');
+                if (!isSelected) {
+                    // Logic would go here to clear others and set this one
+                    // This is just a visual placeholder
+                    console.log('Blood group updated to: ' + this.innerText);
+                }
+            });
+        });
+
+        // Atmospheric mouse glow effect
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.createElement('div');
+            // Logic for a subtle cursor glow would be added here
+        });
+    </script>
+</body></html>

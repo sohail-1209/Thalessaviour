@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thalessaviour | Volunteer &amp; Dispatcher Onboarding</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>�<style id="bw-global">�/* ===== Thalessaviour Global Design System ===== */�*, *::before, *::after { box-sizing: border-box; }�body { font-family: 'Inter', sans-serif !important; }�.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }��/* Sidebar uniform width & style */�aside.w-64, aside[class*="w-64"] {�  width: 256px !important;�  background: #fee2e2 !important;�  border-right: 1px solid #e2bebf !important;�}��/* Nav active state — standardized */�aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {�  background: #fecdd3 !important;�  color: #2d3748 !important;�  border-right: 3px solid #e93d5d !important;�  font-weight: 600 !important;�}��/* Scrollbar uniform */�::-webkit-scrollbar { width: 4px; }�::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }��/* Card uniform */�.hf-card, .card-bw {�  background: #ffffff;�  border: 1px solid #e2bebf;�  border-radius: 8px;�}��/* Header height consistency */�header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {�  height: 56px !important;�  background: #ffffff !important;�  border-bottom: 1px solid #e2bebf !important;�}��/* Primary color anchors */�:root {�  --bw-primary: #e93d5d;�  --bw-primary-container: #e93d5d;�  --bw-surface-low: #fee2e2;�  --bw-outline: #e2bebf;�  --bw-on-surface: #2d3748;�  --bw-on-surface-variant: #64748b;�}�</style>�
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pulse-ring {
+            position: relative;
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border: 2px solid #ba143e;
+            border-radius: 50%;
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            opacity: 0;
+        }
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+        }
+        .foundation-card {
+            background: #ffffff;
+            border: 1px solid #e2bebf;
+            box-shadow: 0 4px 12px rgba(13, 28, 48, 0.05);
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 20px rgba(182, 16, 60, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#2d3748",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#6b5757",
+                        "primary-fixed": "#ffdadb",
+                        surface: "#fdf5f6",
+                        "surface-container-highest": "#fbd1d4",
+                        "surface-container-low": "#fee2e2",
+                        "on-secondary-container": "#2d3748",
+                        "primary-fixed-dim": "#ffb2b8",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#213145",
+                        "surface-tint": "#ba143e",
+                        "inverse-primary": "#ffb2b8",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#121c2b",
+                        "secondary-fixed": "#d9e3f8",
+                        "on-tertiary-fixed": "#261818",
+                        background: "#fdf5f6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#f8dcdc",
+                        "surface-bright": "#fdf5f6",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed-dim": "#dbc0c0",
+                        outline: "#d4949b",
+                        "on-secondary-fixed-variant": "#3d4758",
+                        "secondary-container": "#fecdd3",
+                        "surface-container-high": "#fcddde",
+                        "primary-container": "#e93d5d",
+                        tertiary: "#64748b",
+                        "on-primary-fixed": "#40000e",
+                        "on-surface-variant": "#64748b",
+                        "outline-variant": "#e2bebf",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#fddbdf",
+                        primary: "#e93d5d",
+                        secondary: "#64748b",
+                        "surface-variant": "#fbd1d4",
+                        "secondary-fixed-dim": "#bdc7dc",
+                        error: "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#554242",
+                        "on-primary-container": "#ffc7ca",
+                        "on-primary-fixed-variant": "#91002c",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#2d3748",
+                        "surface-container": "#fce8eb",
+                        "on-tertiary-container": "#e9cece"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "48px",
+                        "margin-mobile": "1rem",
+                        "max-width": "1440px",
+                        unit: "4px",
+                        gutter: "1.5rem",
+                        "stack-sm": "0.5rem",
+                        "stack-md": "1rem",
+                        "container-max": "1280px",
+                        "stack-lg": "2rem"
+                    },
+                    fontFamily: {
+                        "label-mono": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        display: ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        headline: ["Inter"],
+                        body: ["Inter"],
+                        label: ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        caption: ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "label-mono": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}],
+                        "headline-md": ["24px", {lineHeight: "32px", fontWeight: "700"}],
+                        display: ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}],
+                        "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}],
+                        "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+                        "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600"}],
+                        "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}],
+                        "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}],
+                        "label-bold": ["14px", {lineHeight: "20px", fontWeight: "600"}],
+                        "display-lg-mobile": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800"}],
+                        caption: ["12px", {lineHeight: "16px", fontWeight: "500"}],
+                        "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800"}]
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-lg overflow-x-hidden antialiased">
+<!-- Top Navigation -->
+<header class="flex justify-between items-center px-margin-desktop w-full h-16 sticky top-0 bg-white border-b border-outline-variant z-50">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-extrabold tracking-tighter text-primary-container">Thalessaviour</span>
+<div class="h-4 w-[1px] bg-outline-variant hidden md:block"></div>
+<span class="font-label-mono text-label-mono text-secondary hidden md:block">SYSTEM NODE: V-042</span>
+</div>
+<div class="flex items-center gap-gutter">
+<button class="font-label-bold text-label-bold uppercase tracking-wide text-on-surface-variant hover:text-primary transition-colors">Abort Registration</button>
+</div>
+</header>
+<main class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-16 min-h-screen">
+<!-- Header Section -->
+<section class="mb-12">
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label-bold text-caption px-2 py-0.5 border border-primary-container text-primary-container rounded">LAYER 1 AUTHENTICATION</span>
+<div class="w-2 h-2 rounded-full bg-primary-container pulse-ring"></div>
+</div>
+<h1 class="font-display text-headline-lg-mobile md:text-display mb-2 text-on-surface">Volunteer / Dispatcher Application</h1>
+<p class="font-label-mono text-label-mono text-on-surface-variant opacity-70">UI VIBE: PROFESSIONAL, SECURE, FOUNDATION ACCESSIBLE</p>
+</section>
+<!-- Form Layout -->
+<form id="volunteer-registration-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter" autocomplete="on">
+<input type="hidden" id="bw-api-base" value="http://localhost:4000" />
+<!-- Operational Identity Panel -->
+<div class="lg:col-span-7 foundation-card p-8 flex flex-col gap-6 rounded-lg">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary-container">fingerprint</span>
+<h2 class="font-label-bold text-label-bold tracking-widest uppercase text-secondary">Operational Identity</h2>
+</div>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold text-on-surface">Full Name:</label>
+<input class="w-full bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container rounded-lg font-body-md px-4 py-3 text-on-surface placeholder:text-on-surface-variant placeholder:opacity-40" placeholder="Enter your legal name" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold text-on-surface">Secure Contact Number:</label>
+<input class="w-full bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container rounded-lg font-body-md px-4 py-3 text-on-surface placeholder:text-on-surface-variant placeholder:opacity-40" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+</div>
+<!-- Right Column -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<!-- Deployment Settings -->
+<div class="foundation-card p-8 flex flex-col gap-6 rounded-lg">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary-container">hub</span>
+<h2 class="font-label-bold text-label-bold tracking-widest uppercase text-secondary">Deployment Settings</h2>
+</div>
+<div class="space-y-6">
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold text-on-surface">Primary Languages Spoken:</label>
+<div class="relative">
+<div class="flex flex-wrap gap-2 p-3 border border-outline-variant bg-surface-container-low min-h-[48px] items-center rounded-lg">
+<span class="font-label-bold text-[12px] px-2 py-1 bg-primary-fixed flex items-center gap-2 border border-primary-container/20 rounded">English <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error">close</span></span>
+<span class="font-label-bold text-[12px] px-2 py-1 bg-primary-fixed flex items-center gap-2 border border-primary-container/20 rounded">Hindi <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error">close</span></span>
+<span class="font-label-bold text-[12px] px-2 py-1 bg-primary-fixed flex items-center gap-2 border border-primary-container/20 rounded">Telugu <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error">close</span></span>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-on-surface-variant">expand_more</span>
+</div>
+<div class="flex items-center gap-2 mt-2 px-3 border border-outline-variant bg-white h-10 rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-transparent border-none text-sm w-full focus:ring-0 placeholder:text-on-surface-variant placeholder:opacity-40" placeholder="Search languages..." type="text"/>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<label class="font-label-bold text-label-bold text-on-surface">Availability Windows:</label>
+<div class="grid grid-cols-2 gap-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 bg-white border-outline-variant text-primary-container focus:ring-primary-container rounded" type="checkbox"/>
+<span class="font-body-sm group-hover:text-primary-container transition-colors">Morning</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 bg-white border-outline-variant text-primary-container focus:ring-primary-container rounded" type="checkbox"/>
+<span class="font-body-sm group-hover:text-primary-container transition-colors">Afternoon</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 bg-white border-outline-variant text-primary-container focus:ring-primary-container rounded" type="checkbox"/>
+<span class="font-body-sm group-hover:text-primary-container transition-colors">Night</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 bg-white border-outline-variant text-primary-container focus:ring-primary-container rounded" type="checkbox"/>
+<span class="font-body-sm font-bold text-primary-container group-hover:text-primary transition-colors">Emergency On-Call</span>
+</label>
+</div>
+</div>
+<div class="flex justify-between items-center py-4 border-t border-outline-variant">
+<label class="font-label-bold text-label-bold text-on-surface">Prior Experience:</label>
+<div class="flex items-center gap-4">
+<span class="font-label-mono text-caption opacity-50">No</span>
+<button class="w-12 h-6 bg-surface-container-highest relative rounded-full p-1 transition-colors" onclick="this.classList.toggle('bg-primary-container')" type="button">
+<div class="w-4 h-4 bg-white rounded-full transition-all transform translate-x-6"></div>
+</button>
+<span class="font-label-mono text-caption text-primary-container font-bold">Yes</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Compliance -->
+<div class="foundation-card p-8 flex flex-col gap-4 rounded-lg">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary-container">verified_user</span>
+<h2 class="font-label-bold text-label-bold tracking-widest uppercase text-secondary">Compliance</h2>
+</div>
+<label class="flex items-start gap-4 p-4 bg-surface-container-low border border-outline-variant cursor-pointer group hover:bg-surface-container-high transition-colors rounded-lg">
+<input checked="" class="w-6 h-6 mt-1 bg-white border-outline-variant text-primary-container focus:ring-primary-container rounded" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-bold text-on-surface">Data Handling Agreement:</span>
+<span class="font-body-sm text-on-surface-variant">I agree to strict confidentiality and zero-trust ecosystem protocols.</span>
+</div>
+</label>
+</div>
+</div>
+</form>
+
+<script>
+  (function () {
+    const form = document.getElementById('volunteer-registration-form');
+    if (!form) return;
+
+    function getApiBase() {
+      const el = document.getElementById('bw-api-base');
+      return (el && el.value) ? el.value : 'http://localhost:4000';
+    }
+
+function readLanguages() {
+      // Selected chips are not real inputs; derive them from the DOM.
+      // In current UI, default chips include English/Hindi/Telugu spans.
+      // For now, attempt to treat all chip labels as selected unless user removed them (via the inline "close" spans).
+      // We'll read remaining chip text nodes.
+      const chips = form.querySelectorAll('.bg-primary-fixed');
+      if (!chips.length) return ['English'];
+      const langs = [];
+      chips.forEach((chip) => {
+        const txt = (chip.textContent || '').trim();
+        // chip text includes close icon text; keep first token-ish.
+        const cleaned = txt.replace(/\bclose\b/gi, '').trim();
+        if (cleaned) langs.push(cleaned.split(/\s+/)[0]);
+      });
+      return langs.length ? langs : ['English'];
+    }
+
+    function readAvailability() {
+      // Availability checkboxes exist but currently lack unique values.
+      const boxes = Array.from(form.querySelectorAll('input[type="checkbox"]'));
+
+      // Heuristic: first checkbox group corresponds to availability (4 checkboxes)
+      // There is also a compliance checkbox outside this scope.
+      // We will take the first 4 checkbox inputs.
+      const availability = [];
+      for (let i = 0; i < Math.min(4, boxes.length); i++) {
+        const box = boxes[i];
+        if (!box.checked) continue;
+        const labelText = box.closest('label')?.innerText?.trim() || '';
+        const normalized = labelText.toLowerCase();
+        if (normalized.includes('morning')) availability.push('morning');
+        else if (normalized.includes('afternoon')) availability.push('afternoon');
+        else if (normalized.includes('night')) availability.push('night');
+        else if (normalized.includes('emergency')) availability.push('emergency_on_call');
+      }
+
+      return availability.length ? availability : ['morning'];
+    }
+
+    function readPriorExperience() {
+      // Toggle button doesn't bind state; map it by comparing class.
+      const toggle = form.querySelector('button[onclick*="this.classList.toggle"]');
+      if (!toggle) return false;
+      return toggle.classList.contains('bg-primary-container');
+    }
+
+    function readDataHandlingAgreement() {
+      const checkboxes = Array.from(form.querySelectorAll('input[type="checkbox"]'));
+      // compliance checkbox is last in current UI
+      const compliance = checkboxes[checkboxes.length - 1];
+      return compliance ? !!compliance.checked : false;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const fullNameInput = form.querySelector('input[type="text"]');
+      const contactInput = form.querySelector('input[type="tel"]');
+
+      const fullName = (fullNameInput?.value || '').trim();
+      const contactNumber = (contactInput?.value || '').trim();
+
+      const primaryLanguagesSpoken = readLanguages();
+      const availabilityWindows = readAvailability();
+      const priorExperience = readPriorExperience();
+      const dataHandlingAgreement = readDataHandlingAgreement();
+
+      const payload = {
+        fullName,
+        contactNumber,
+        primaryLanguagesSpoken,
+        availabilityWindows,
+        priorExperience,
+        dataHandlingAgreement
+      };
+
+      const apiBase = getApiBase();
+      try {
+        const resp = await fetch(apiBase + '/api/forms/volunteer-registration', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await resp.json().catch(() => ({}));
+
+        if (!resp.ok || !data.ok) {
+          alert('Submission failed: ' + (data.error || 'UNKNOWN_ERROR'));
+          return;
+        }
+
+        alert('Volunteer registration saved. Reference ID: ' + data.id);
+        // Redirect to OTP page for next step.
+        window.location.href = './system_access_otp_verification.html?role=volunteer';
+      } catch (err) {
+        console.error(err);
+        alert('Submission failed due to network/server error.');
+      }
+    });
+
+    // Make the existing "REQUEST DASHBOARD ACCESS" button submit the form.
+    // Current button has type="button" and uses inline onclick navigation.
+    const navBtn = form.closest('main')?.querySelector("button[onclick*=\"system_access_otp_verification\"]");
+    if (navBtn) {
+      navBtn.type = 'submit';
+      navBtn.removeAttribute('onclick');
+    }
+  })();
+</script>
+
+<!-- Action Button Section -->
+<div class="mt-16 flex flex-col items-center justify-center gap-6">
+<button class="relative group" type="submit" title="Request dashboard access" aria-label="Request dashboard access">
+<!-- Button Glow Effect -->
+<div class="absolute -inset-1 bg-primary-container opacity-20 blur-xl group-hover:opacity-40 transition duration-500 rounded-lg"></div>
+<div class="relative bg-primary-container text-white px-12 py-5 flex items-center gap-4 glow-button rounded-lg hover:scale-[1.02] active:scale-95 transition-all shadow-lg">
+<span class="font-label-bold text-body-md font-extrabold tracking-[0.1em]">REQUEST DASHBOARD ACCESS</span>
+<span class="material-symbols-outlined text-xl">security</span>
+</div>
+</button>
+<div class="flex items-center gap-2 font-label-mono text-[10px] text-on-surface-variant tracking-[0.2em] uppercase">
+<span class="material-symbols-outlined text-sm">lock</span>
+                ENCRYPTION: AES-256 SECURED NODE
+            </div>
+</div>
+<!-- Atmospheric Element -->
+<div class="fixed bottom-margin-mobile right-margin-mobile opacity-5 hidden md:block">
+<div class="w-64 h-64 border border-primary-container transform rotate-45 flex items-center justify-center rounded-xl">
+<div class="w-48 h-48 border border-primary-container/50 flex items-center justify-center rounded-lg">
+<div class="w-32 h-32 border border-primary-container/30 flex items-center justify-center rounded-md">
+<span class="material-symbols-outlined text-primary-container text-4xl transform -rotate-45">emergency</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-gutter w-full bg-white border-t border-outline-variant font-label-bold text-caption text-on-surface">
+<span class="text-secondary uppercase tracking-widest font-bold">HIPAA &amp; GDPR COMPLIANT FOUNDATION</span>
+<div class="flex gap-gutter mt-4 md:mt-0">
+<a class="hover:text-primary-container transition-colors" href="#">Privacy Protocol</a>
+<a class="hover:text-primary-container transition-colors" href="#">Security Compliance</a>
+<a class="hover:text-primary-container transition-colors" href="#">SLA</a>
+</div>
+<div class="mt-4 md:mt-0 opacity-50">
+            © 2024 Thalessaviour LOGISTICS. CRITICAL INFRASTRUCTURE SECURED.
+        </div>
+</footer>
+</body></html>

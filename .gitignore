@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.log
+*.jsonl
+*.db
+*.csv
+.vscode/
+venv/
+node_modules/

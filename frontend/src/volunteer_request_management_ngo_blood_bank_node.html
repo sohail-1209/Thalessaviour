@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html class="" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thalessaviour | Volunteer Requests</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><style id="bw-global">/* ===== Thalessaviour Global Design System ===== */*, *::before, *::after { box-sizing: border-box; }body { font-family: 'Inter', sans-serif !important; }.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }/* Sidebar uniform width & style */aside.w-64, aside[class*="w-64"] {  width: 256px !important;  background: #fee2e2 !important;  border-right: 1px solid #e2bebf !important;}/* Nav active state — standardized */aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {  background: #fee2e2 !important;  color: #64748b !important;  border-right: 3px solid #e93d5d !important;  font-weight: 600 !important;}/* Scrollbar uniform */::-webkit-scrollbar { width: 4px; }::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }/* Card uniform */.hf-card, .card-bw {  background: #ffffff;  border: 1px solid #e2bebf;  border-radius: 8px;}/* Header height consistency */header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {  height: 56px !important;  background: #ffffff !important;  border-bottom: 1px solid #e2bebf !important;}/* Primary color anchors */:root {  --bw-primary: #e93d5d;  --bw-primary-container: #e93d5d;  --bw-surface-low: #fee2e2;  --bw-outline: #e2bebf;  --bw-on-surface: #2d3748;  --bw-on-surface-variant: #64748b;}</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-container-high": "#fee2e2", "on-secondary-container": "#64748b", "tertiary-container": "#6b5757", primary: "#e93d5d", "surface-dim": "#fee2e2", "on-secondary-fixed": "#2d3748", outline: "#64748b", tertiary: "#64748b", "surface-variant": "#fee2e2", "on-primary-fixed-variant": "#e93d5d", "on-primary-fixed": "#e93d5d", "on-surface-variant": "#64748b", "on-error-container": "#93000a", "on-tertiary-container": "#e9cece", "on-secondary-fixed-variant": "#3d4758", "on-tertiary-fixed-variant": "#554242", "on-error": "#ffffff", "primary-container": "#e93d5d", "on-secondary": "#ffffff", "surface-container-highest": "#fee2e2", "tertiary-fixed-dim": "#dbc0c0", "inverse-on-surface": "#eaf1ff", "surface-bright": "#fff8f8", "tertiary-fixed": "#f8dcdc", surface: "#fff8f8", "primary-fixed": "#ffdadb", "surface-container": "#fee2e2", "on-primary-container": "#ffc7ca", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#261818", "on-primary": "#ffffff", "on-background": "#2d3748", "secondary-container": "#fee2e2", background: "#fff8f8", secondary: "#64748b", "on-surface": "#2d3748", "surface-tint": "#ba143e", "error-container": "#ffdad6", error: "#ba1a1a", "inverse-surface": "#2d3748", "secondary-fixed-dim": "#bdc7dc", "primary-fixed-dim": "#ffb2b8", "secondary-fixed": "#d9e3f8", "surface-container-lowest": "#ffffff", "surface-container-low": "#fee2e2", "outline-variant": "#e2bebf", "inverse-primary": "#ffb2b8"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {unit: "4px", "margin-mobile": "1rem", "max-width": "1440px", "margin-desktop": "48px", gutter: "1.5rem", "stack-sm": "0.5rem", "stack-md": "1rem", "container-max": "1280px", "stack-lg": "2rem"}, fontFamily: {"label-mono": ["JetBrains Mono"], "headline-lg": ["Inter"], "headline-lg-mobile": ["Inter"], display: ["Inter"], "body-lg": ["Inter"], "body-sm": ["Inter"], "headline-md": ["Inter"], "headline-sm": ["Inter"], "label-md": ["Inter"], "label-sm": ["Inter"], body: ["Inter"]}, fontSize: {"display": ["60px", {lineHeight: "72px"}], "headline-lg": ["32px", {lineHeight: "40px"}], "headline-md": ["20px", {lineHeight: "28px"}], "headline-sm": ["16px", {lineHeight: "24px"}], "body-lg": ["16px", {lineHeight: "24px"}], "body-md": ["14px", {lineHeight: "20px"}], "body-sm": ["12px", {lineHeight: "16px"}], "label-mono": ["12px", {lineHeight: "16px", letterSpacing: "0.05em"}], "label-lg": ["12px", {lineHeight: "16px"}], "label-md": ["11px", {lineHeight: "16px"}], "label-sm": ["10px", {lineHeight: "16px"}]}}}};</script>
+<style>
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); opacity: 1; }
+            80%, 100% { opacity: 0; }
+        }
+        .pulse-effect::before {
+            content: '';
+            position: absolute;
+            width: 300%;
+            height: 300%;
+            background: currentColor;
+            border-radius: 50%;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            opacity: 0.15;
+            z-index: -1;
+        }
+        .obsidian-card {
+            background: #0F1115;
+            border: 1px solid #1F2937;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .glow-cyan { box-shadow: 0 0 15px -3px rgba(76, 215, 246, 0.2); }
+        .glow-red { box-shadow: 0 0 15px -3px rgba(220, 38, 38, 0.2); }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(15, 17, 21, 0.6);
+        }
+        .field-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin-bottom: 4px; display: block; }
+        .field-input { width: 100%; background: #fff8f8; border: 1px solid #e2bebf; padding: 10px 12px; font-size: 13px; color: #2d3748; border-radius: 4px; outline: none; }
+        .field-input:focus { border-color: #e93d5d; box-shadow: 0 0 0 2px rgba(141,0,42,0.1); }
+        .pulse-dot { position: relative; display: inline-flex; width: 8px; height: 8px; border-radius: 50%; background: #e93d5d; }
+        .pulse-dot::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #e93d5d; animation: pr 2s infinite; opacity: 0; }
+        @keyframes pr { 0%{transform:scale(0.8);opacity:0.6}100%{transform:scale(2.2);opacity:0} }
+        .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-approved { background: #d1e7dd; color: #0f5132; }
+        .status-rejected { background: #f8d7da; color: #842029; }
+</style>
+</head>
+<body class="bg-background text-on-surface text-[#2d3748] flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="w-64 h-screen fixed left-0 top-0 bg-[#fee2e2] border-r border-[#e2bebf] flex flex-col z-50">
+<div class="px-4 py-8 mb-8">
+<h1 class="font-display text-headline-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+Thalessaviour
+</h1>
+<div class="mt-8 flex items-center gap-4 p-2 bg-surface-container-high rounded-lg">
+<div class="relative">
+<img alt="Volunteer Node" class="w-10 h-10 rounded-full border border-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSDM_dNzJb_x1r-F7GXFENaGI-jli3NfBT3w4BiLSubBsirM0ljKTJNiDI0IMvC8r7InomwGmN1JfpysGUfIMi3IXdOaWuS6MZqk6JXBqZm62g9UZ-jgghpJ7PfiQ78g7pVmpCdDQW3oGhBwQGKhNa9K7IBZ4AjxUUnnWgO8oioRb_jrmRif9joVBOw_tiKzf3Owfv8ikGamWdb9zOjBO192mII3xIaGjhee5V5ZxbXlXtrGA6wDxpUT-ZNX7_FXrzszRSduJ7aPzn"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-tertiary rounded-full border-2 border-surface-dim"></div>
+</div>
+<div>
+<p class="font-label-mono text-label-mono text-on-surface">Volunteer Portal</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-70">Request Manager</p>
+</div>
+</div>
+</div>
+<nav class="flex-grow space-y-1 px-2">
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface p-3 hover:bg-surface-container-high transition-all duration-200 rounded-lg" href="./volunteer_portal_ecosystem_management.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-mono text-label-mono">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-[#e93d5d] bg-[#fecdd3] font-bold border-l-4 border-[#e93d5d] rounded-lg my-1 p-3 transition-all duration-200" href="./volunteer_request_management_ngo_blood_bank_node.html">
+<span class="material-symbols-outlined">emergency</span>
+<span class="font-label-mono text-label-mono">Requests</span>
+</a>
+</nav>
+<div class="px-4 py-4 space-y-2 mt-auto">
+<div class="pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 text-outline hover:text-on-surface p-2 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-mono text-label-mono">Log Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 flex-grow w-full max-w-max-width mx-auto flex flex-col relative overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="h-14 bg-white border-b border-[#e2bebf] px-8 flex items-center justify-between flex-shrink-0 sticky top-0 z-40">
+<h2 class="font-display text-headline-md font-bold tracking-tight text-on-background">Blood Request Management</h2>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-on-surface transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-on-surface transition-colors">settings</button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-margin-desktop space-y-8">
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Pending Requests -->
+<div class="obsidian-card p-6 relative overflow-hidden flex flex-col justify-between h-40 group bg-surface-container-high">
+<div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-primary text-4xl">pending_actions</span>
+</div>
+<div>
+<p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Pending Requests</p>
+<h3 class="font-display text-display leading-none mt-2">3</h3>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary pulse-effect relative"></div>
+<span class="text-primary font-label-mono text-[10px]">AWAITING APPROVAL</span>
+</div>
+</div>
+<!-- Approved This Month -->
+<div class="obsidian-card p-6 flex flex-col justify-between h-40 bg-surface-container-high">
+<div>
+<p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Approved (30 Days)</p>
+<h3 class="font-display text-display leading-none mt-2">12</h3>
+</div>
+<p class="text-on-surface-variant text-[11px] font-label-mono">FULFILLED SUCCESSFULLY</p>
+</div>
+<!-- Total Submitted -->
+<div class="obsidian-card p-6 flex flex-col justify-between h-40 relative bg-surface-container-high">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Total Submitted</p>
+<h3 class="font-display text-display leading-none mt-2">28</h3>
+</div>
+</div>
+<p class="text-on-surface-variant text-[11px] font-label-mono">ALL-TIME REQUESTS</p>
+</div>
+</div>
+
+<!-- Main Layout: Submit Form + Request History -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Submit New Request (Large Column) -->
+<div class="lg:col-span-2">
+<div class="obsidian-card overflow-hidden bg-surface-container-high">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">add_circle</span>
+Submit New Request
+</h3>
+</div>
+<div class="p-6 space-y-4">
+<div>
+<label class="field-label">Blood Type Required</label>
+<div class="grid grid-cols-4 gap-2">
+<button class="py-2 border border-[#e2bebf] mono text-[11px] rounded hover:border-[#e93d5d] hover:text-[#e93d5d] transition-colors" onclick="selectBlood(this)">O+</button>
+<button class="py-2 border border-[#e2bebf] mono text-[11px] rounded hover:border-[#e93d5d] hover:text-[#e93d5d] transition-colors" onclick="selectBlood(this)">O−</button>
+<button class="py-2 border border-[#e2bebf] mono text-[11px] rounded hover:border-[#e93d5d] hover:text-[#e93d5d] transition-colors" onclick="selectBlood(this)">A+</button>
+<button class="py-2 border-2 border-[#e93d5d] bg-[#e93d5d] text-white mono text-[11px] rounded font-bold" onclick="selectBlood(this)">A−</button>
+<button class="py-2 border border-[#e2bebf] mono text-[11px] rounded hover:border-[#e93d5d] hover:text-[#e93d5d] transition-colors" onclick="selectBlood(this)">B+</button>
+<button class="py-2 border border-[#e2bebf] mono text-[11px] rounded hover:border-[#e93d5d] hover:text-[#e93d5d] transition-colors" onclick="selectBlood(this)">B−</button>
+<button class="py-2 border border-[#e2bebf] mono text-[11px] rounded hover:border-[#e93d5d] hover:text-[#e93d5d] transition-colors" onclick="selectBlood(this)">AB+</button>
+<button class="py-2 border border-[#e2bebf] mono text-[11px] rounded hover:border-[#e93d5d] hover:text-[#e93d5d] transition-colors" onclick="selectBlood(this)">AB−</button>
+</div>
+</div>
+<div>
+<label class="field-label">Units Required</label>
+<input class="field-input" type="number" placeholder="e.g. 2" min="1"/>
+</div>
+<div>
+<label class="field-label">Hospital / Destination</label>
+<input class="field-input" type="text" placeholder="e.g. St. Jude Trauma Center"/>
+</div>
+<div>
+<label class="field-label">Priority Level</label>
+<select class="field-input">
+<option value="urgent">🔴 URGENT — Critical / Emergency</option>
+<option value="high">🟠 HIGH — Within 2 hours</option>
+<option value="standard" selected>🟡 STANDARD — Within 4 hours</option>
+<option value="routine">🟢 ROUTINE — Scheduled</option>
+</select>
+</div>
+<div>
+<label class="field-label">Notes for NGO / Blood Bank</label>
+<textarea class="field-input h-24 resize-none" placeholder="Describe the urgency, patient condition, or any special requirements..."></textarea>
+</div>
+<button onclick="submitRequest()" class="w-full py-3 bg-[#e93d5d] text-white mono text-[12px] font-bold tracking-wider hover:bg-[#e93d5d] transition-colors rounded flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-size:18px">send</span>SUBMIT TO NGO / BLOOD BANK
+</button>
+<p class="text-[10px] text-[#64748b] text-center">Your request will be reviewed and approved by the assigned NGO or Blood Bank before fulfillment.</p>
+</div>
+</div>
+</div>
+
+<!-- Request History (Sidebar Column) -->
+<div class="space-y-gutter">
+<!-- Recent Requests Card -->
+<div class="obsidian-card overflow-hidden bg-surface-container-high">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container flex justify-between items-center">
+<h3 class="font-label-mono text-label-mono text-on-surface uppercase">Recent Requests (5)</h3>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Request Item -->
+<div class="p-6 hover:bg-surface-variant/10 transition-colors flex justify-between items-center group">
+<div class="space-y-1">
+<h4 class="font-label-mono text-label-mono text-on-surface flex items-center gap-2">
+<span class="text-primary">REQ-8821</span>
+<span class="status-badge status-pending">PENDING</span>
+</h4>
+<p class="text-on-surface-variant font-body-sm">A− | St. Jude Trauma</p>
+<p class="text-outline text-[10px] font-label-mono mt-1">🔴 URGENT · 2H AGO</p>
+</div>
+<button class="bg-primary text-on-primary font-bold px-6 py-2 rounded-lg hover:bg-primary-container transition-all duration-300">
+View Request
+</button>
+</div>
+<!-- Request Item -->
+<div class="p-6 hover:bg-surface-variant/10 transition-colors flex justify-between items-center group">
+<div class="space-y-1">
+<h4 class="font-label-mono text-label-mono text-on-surface flex items-center gap-2">
+<span class="text-primary">REQ-8819</span>
+<span class="status-badge status-approved">APPROVED</span>
+</h4>
+<p class="text-on-surface-variant font-body-sm">O+ | Central Oncology</p>
+<p class="text-outline text-[10px] font-label-mono mt-1">🟡 STANDARD · 4H AGO</p>
+</div>
+<button class="bg-primary text-on-primary font-bold px-6 py-2 rounded-lg hover:bg-primary-container transition-all duration-300">
+Track Fulfillment
+</button>
+</div>
+<!-- Request Item -->
+<div class="p-6 hover:bg-surface-variant/10 transition-colors flex justify-between items-center group">
+<div class="space-y-1">
+<h4 class="font-label-mono text-label-mono text-on-surface flex items-center gap-2">
+<span class="text-primary">REQ-8815</span>
+<span class="status-badge status-approved">APPROVED</span>
+</h4>
+<p class="text-on-surface-variant font-body-sm">B+ | Metro General</p>
+<p class="text-outline text-[10px] font-label-mono mt-1">🔴 URGENT · 6H AGO</p>
+</div>
+<button class="bg-primary text-on-primary font-bold px-6 py-2 rounded-lg hover:bg-primary-container transition-all duration-300">
+Track Fulfillment
+</button>
+</div>
+<!-- Request Item -->
+<div class="p-6 hover:bg-surface-variant/10 transition-colors flex justify-between items-center group">
+<div class="space-y-1">
+<h4 class="font-label-mono text-label-mono text-on-surface flex items-center gap-2">
+<span class="text-primary">REQ-8810</span>
+<span class="status-badge status-rejected">REJECTED</span>
+</h4>
+<p class="text-on-surface-variant font-body-sm">AB− | Children's Hub</p>
+<p class="text-outline text-[10px] font-label-mono mt-1">🟢 ROUTINE · 1D AGO</p>
+</div>
+<button class="bg-primary text-on-primary font-bold px-6 py-2 rounded-lg hover:bg-primary-container transition-all duration-300">
+Review Details
+</button>
+</div>
+<!-- Request Item -->
+<div class="p-6 hover:bg-surface-variant/10 transition-colors flex justify-between items-center group">
+<div class="space-y-1">
+<h4 class="font-label-mono text-label-mono text-on-surface flex items-center gap-2">
+<span class="text-primary">REQ-8807</span>
+<span class="status-badge status-pending">PENDING</span>
+</h4>
+<p class="text-on-surface-variant font-body-sm">O− | North Wing ICU</p>
+<p class="text-outline text-[10px] font-label-mono mt-1">🔴 URGENT · 2D AGO</p>
+</div>
+<button class="bg-primary text-on-primary font-bold px-6 py-2 rounded-lg hover:bg-primary-container transition-all duration-300">
+View Request
+</button>
+</div>
+</div>
+</div>
+
+<!-- Info & Guidelines -->
+<div class="obsidian-card p-6 bg-surface-container-high">
+<h3 class="font-label-mono text-label-mono text-on-surface-variant uppercase mb-4">Process Guide</h3>
+<div class="space-y-3 text-[11px]">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary flex-shrink-0 text-sm">assignment</span>
+<p class="text-on-surface">Submit requests with blood type, units, and priority</p>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-tertiary flex-shrink-0 text-sm">schedule</span>
+<p class="text-on-surface">NGO/Blood Bank reviews within 30 minutes</p>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary flex-shrink-0 text-sm">check_circle</span>
+<p class="text-on-surface">Approved requests trigger auto-dispatch</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+</div>
+<!-- Footer -->
+<footer class="mt-auto border-t border-outline-variant py-4 flex justify-between items-center px-margin-desktop w-full bg-surface-container-lowest">
+<p class="font-label-mono text-label-mono text-outline">© 2023 Thalessaviour Logistics Network</p>
+<div class="flex gap-6">
+<span class="font-label-mono text-label-mono text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+HIPAA Compliant
+</span>
+</div>
+</footer>
+</main>
+
+<!-- Success Toast -->
+<div id="toast" class="fixed bottom-6 right-6 bg-[#0f5132] text-white px-5 py-3 rounded-lg shadow-lg mono text-[11px] font-semibold flex items-center gap-2 translate-y-20 opacity-0 transition-all duration-300 z-50">
+<span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1">check_circle</span>
+REQUEST SUBMITTED — Awaiting NGO Review
+</div>
+
+<script>
+function selectBlood(btn) {
+  btn.closest('.grid').querySelectorAll('button').forEach(b => {
+    b.className = 'py-2 border border-[#e2bebf] mono text-[11px] rounded hover:border-[#e93d5d] hover:text-[#e93d5d] transition-colors';
+  });
+  btn.className = 'py-2 border-2 border-[#e93d5d] bg-[#e93d5d] text-white mono text-[11px] rounded font-bold';
+}
+function submitRequest() {
+  const toast = document.getElementById('toast');
+  toast.classList.remove('translate-y-20','opacity-0');
+  toast.classList.add('translate-y-0','opacity-100');
+  setTimeout(() => {
+    toast.classList.add('translate-y-20','opacity-0');
+    toast.classList.remove('translate-y-0','opacity-100');
+  }, 3000);
+}
+</script>
+</body>
+</html>

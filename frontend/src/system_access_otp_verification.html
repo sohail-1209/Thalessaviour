@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verify Your Identity | Thalessaviour</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>�<style id="bw-global">�/* ===== Thalessaviour Global Design System ===== */�*, *::before, *::after { box-sizing: border-box; }�body { font-family: 'Inter', sans-serif !important; }�.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }��/* Sidebar uniform width & style */�aside.w-64, aside[class*="w-64"] {�  width: 256px !important;�  background: #fee2e2 !important;�  border-right: 1px solid #e2bebf !important;�}��/* Nav active state — standardized */�aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {�  background: #fecdd3 !important;�  color: #2d3748 !important;�  border-right: 3px solid #e93d5d !important;�  font-weight: 600 !important;�}��/* Scrollbar uniform */�::-webkit-scrollbar { width: 4px; }�::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }��/* Card uniform */�.hf-card, .card-bw {�  background: #ffffff;�  border: 1px solid #e2bebf;�  border-radius: 8px;�}��/* Header height consistency */�header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {�  height: 56px !important;�  background: #ffffff !important;�  border-bottom: 1px solid #e2bebf !important;�}��/* Primary color anchors */�:root {�  --bw-primary: #e93d5d;�  --bw-primary-container: #e93d5d;�  --bw-surface-low: #fee2e2;�  --bw-outline: #e2bebf;�  --bw-on-surface: #2d3748;�  --bw-on-surface-variant: #64748b;�}�</style>�
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#bdc7dc",
+                    "on-background": "#2d3748",
+                    "primary-fixed": "#ffdadb",
+                    "surface-dim": "#fddbdf",
+                    "background": "#fdf5f6",
+                    "tertiary-fixed-dim": "#dbc0c0",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#6b5757",
+                    "surface-variant": "#fbd1d4",
+                    "primary-container": "#e93d5d",
+                    "on-primary-container": "#ffc7ca",
+                    "inverse-primary": "#ffb2b8",
+                    "outline": "#d4949b",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#64748b",
+                    "on-tertiary-fixed-variant": "#554242",
+                    "primary-fixed-dim": "#ffb2b8",
+                    "surface-container-highest": "#fbd1d4",
+                    "secondary": "#64748b",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#d9e3f8",
+                    "tertiary-fixed": "#f8dcdc",
+                    "on-tertiary-fixed": "#261818",
+                    "surface-container-high": "#fcddde",
+                    "surface-tint": "#ba143e",
+                    "on-secondary": "#ffffff",
+                    "surface": "#fdf5f6",
+                    "on-primary": "#ffffff",
+                    "primary": "#e93d5d",
+                    "on-tertiary-container": "#e9cece",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#fdf5f6",
+                    "surface-container": "#fce8eb",
+                    "on-secondary-fixed": "#121c2b",
+                    "inverse-surface": "#213145",
+                    "secondary-container": "#fecdd3",
+                    "on-secondary-fixed-variant": "#3d4758",
+                    "on-primary-fixed-variant": "#91002c",
+                    "surface-container-low": "#fee2e2",
+                    "on-surface-variant": "#64748b",
+                    "outline-variant": "#e2bebf",
+                    "on-primary-fixed": "#40000e",
+                    "on-surface": "#2d3748",
+                    "on-secondary-container": "#2d3748"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "1.5rem",
+                    "container-max": "1280px",
+                    "stack-lg": "2rem",
+                    "margin-mobile": "1rem",
+                    "stack-sm": "0.5rem",
+                    "stack-md": "1rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .otp-input:focus {
+            box-shadow: 0 0 0 2px rgba(182, 16, 60, 0.2);
+            border-color: #e93d5d;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdf5f6;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(11, 28, 48, 0.04);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-on-background fixed top-0 left-0 w-full z-50">
+<div class="flex justify-between items-center px-gutter py-4 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Thalessaviour</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant dark:text-secondary-fixed-dim p-2 hover:bg-surface-container-low dark:hover:bg-secondary-container transition-colors rounded-full" data-icon="help">help</button>
+<button class="material-symbols-outlined text-on-surface-variant dark:text-secondary-fixed-dim p-2 hover:bg-surface-container-low dark:hover:bg-secondary-container transition-colors rounded-full" data-icon="account_circle">account_circle</button>
+</div>
+</div>
+</header>
+<!-- Main Content: OTP Verification -->
+<main class="flex-grow flex items-center justify-center px-gutter pt-24 pb-12">
+<div class="w-full max-w-md">
+<!-- Back Action (Semantic suppression of global nav is handled by context) -->
+<div class="mb-8">
+<a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-bold text-label-bold" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Back to Login
+                </a>
+</div>
+<!-- Verification Card -->
+<div class="glass-card rounded-xl p-8 md:p-10 border border-[#F1F5F9]">
+<div class="text-center mb-8">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-fixed mb-6">
+<span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Verify Your Identity</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">We've sent a 6-digit code to your registered mobile number <span class="whitespace-nowrap font-semibold">(+91 ••••• ••482)</span></p>
+</div>
+<form class="space-y-8" id="otp-form">
+<!-- OTP Input Cluster -->
+<div class="flex justify-between gap-2 sm:gap-4" id="otp-inputs">
+<input aria-label="Digit 1" class="otp-input w-full aspect-square text-center font-headline-md text-headline-md bg-[#F8FAFC] border-outline-variant rounded-lg transition-all" maxlength="1" type="text"/>
+<input aria-label="Digit 2" class="otp-input w-full aspect-square text-center font-headline-md text-headline-md bg-[#F8FAFC] border-outline-variant rounded-lg transition-all" maxlength="1" type="text"/>
+<input aria-label="Digit 3" class="otp-input w-full aspect-square text-center font-headline-md text-headline-md bg-[#F8FAFC] border-outline-variant rounded-lg transition-all" maxlength="1" type="text"/>
+<input aria-label="Digit 4" class="otp-input w-full aspect-square text-center font-headline-md text-headline-md bg-[#F8FAFC] border-outline-variant rounded-lg transition-all" maxlength="1" type="text"/>
+<input aria-label="Digit 5" class="otp-input w-full aspect-square text-center font-headline-md text-headline-md bg-[#F8FAFC] border-outline-variant rounded-lg transition-all" maxlength="1" type="text"/>
+<input aria-label="Digit 6" class="otp-input w-full aspect-square text-center font-headline-md text-headline-md bg-[#F8FAFC] border-outline-variant rounded-lg transition-all" maxlength="1" type="text"/>
+</div>
+<button class="w-full py-4 bg-primary-container text-on-primary font-label-bold text-label-bold rounded-lg shadow-sm hover:shadow-md active:opacity-80 transition-all" type="submit">
+                        Verify and Continue
+                    </button>
+</form>
+<div class="mt-8 text-center space-y-4">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Didn't receive the code? 
+                        <span class="inline-block" id="countdown-container">
+<span class="text-primary font-bold">Resend Code</span> in <span class="font-bold text-primary" id="timer">00:59</span>
+</span>
+<button class="hidden text-primary font-bold hover:underline transition-all" id="resend-btn">Resend Code</button>
+</p>
+<div class="pt-6 border-t border-[#F1F5F9] flex items-center justify-center gap-4 text-on-surface-variant">
+<div class="flex items-center gap-1 opacity-60">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="font-caption text-caption">Secure Encryption</span>
+</div>
+<div class="flex items-center gap-1 opacity-60">
+<span class="material-symbols-outlined text-[16px]">shield_person</span>
+<span class="font-caption text-caption">Privacy Protected</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Branding Support (Atmospheric Background) -->
+<div class="fixed inset-0 -z-10 pointer-events-none opacity-20 overflow-hidden">
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary rounded-full mix-blend-multiply filter blur-[128px]"></div>
+<div class="absolute top-1/2 -right-24 w-64 h-64 bg-secondary rounded-full mix-blend-multiply filter blur-[96px]"></div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-gutter flex flex-col md:flex-row justify-between items-center gap-stack-md bg-surface-container-lowest dark:bg-on-background">
+<div class="flex flex-col md:flex-row items-center gap-4">
+<span class="font-label-bold text-label-bold text-primary">Thalessaviour Network</span>
+<span class="font-caption text-caption text-on-surface-variant dark:text-secondary-fixed-dim">© 2024 Thalessaviour Network. A Humanitarian Foundation Initiative.</span>
+</div>
+<div class="flex gap-stack-md">
+<a class="font-caption text-caption text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed underline transition-all duration-200" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed underline transition-all duration-200" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed underline transition-all duration-200" href="#">Contact Support</a>
+</div>
+</footer>
+<script>
+        // OTP Focus Management
+        const inputs = document.querySelectorAll('.otp-input');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Simple Timer Logic
+        let timeLeft = 59;
+        const timerElement = document.getElementById('timer');
+        const resendBtn = document.getElementById('resend-btn');
+        const countdownContainer = document.getElementById('countdown-container');
+
+        const countdown = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                countdownContainer.classList.add('hidden');
+                resendBtn.classList.remove('hidden');
+            } else {
+                timeLeft--;
+                const seconds = timeLeft < 10 ? '0' + timeLeft : timeLeft;
+                timerElement.innerText = `00:${seconds}`;
+            }
+        }, 1000);
+
+// Form Submit Simulation
+        document.getElementById('otp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const otpValue = Array.from(inputs).map(i => i.value).join('');
+            if (otpValue.length === 6) {
+                const params = new URLSearchParams(window.location.search);
+                const role = (params.get('role') || 'donor').toLowerCase();
+                let next = './donor_node_mission_control.html';
+                if (role === 'patient') next = './patient_journey_clinical_logistics_sync.html';
+                if (role === 'volunteer') next = './volunteer_portal_ecosystem_management.html';
+                if (role === 'ngo') next = './organization_command_center_infrastructure_sync.html';
+                if (role === 'admin') next = './admin_portal_command_center.html';
+
+                alert('OTP Verified successfully. Redirecting to your dashboard...');
+                window.location.href = next;
+            } else {
+                alert('Please enter a valid 6-digit code.');
+            }
+        });
+    </script>
+</body></html>

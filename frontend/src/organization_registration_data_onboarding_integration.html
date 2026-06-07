@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thalessaviour | Partner Integration</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><style id="bw-global">/* ===== Thalessaviour Global Design System ===== */*, *::before, *::after { box-sizing: border-box; }body { font-family: 'Inter', sans-serif !important; }.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }/* Sidebar uniform width & style */aside.w-64, aside[class*="w-64"] {  width: 256px !important;  background: #fee2e2 !important;  border-right: 1px solid #e2bebf !important;}/* Nav active state — standardized */aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {  background: #fecdd3 !important;  color: #2d3748 !important;  border-right: 3px solid #e93d5d !important;  font-weight: 600 !important;}/* Scrollbar uniform */::-webkit-scrollbar { width: 4px; }::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }/* Card uniform */.hf-card, .card-bw {  background: #ffffff;  border: 1px solid #e2bebf;  border-radius: 8px;}/* Header height consistency */header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {  height: 56px !important;  background: #ffffff !important;  border-bottom: 1px solid #e2bebf !important;}/* Primary color anchors */:root {  --bw-primary: #e93d5d;  --bw-primary-container: #e93d5d;  --bw-surface-low: #fee2e2;  --bw-outline: #e2bebf;  --bw-on-surface: #2d3748;  --bw-on-surface-variant: #64748b;}</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed": "#261818",
+                        "on-secondary-fixed-variant": "#3d4758",
+                        "surface-dim": "#fddbdf",
+                        "primary-fixed": "#ffdadb",
+                        "secondary-fixed": "#d9e3f8",
+                        "tertiary-container": "#6b5757",
+                        "surface-container-highest": "#fbd1d4",
+                        "surface-tint": "#ba143e",
+                        "secondary": "#64748b",
+                        "on-primary-container": "#ffc7ca",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed": "#f8dcdc",
+                        "primary-fixed-dim": "#ffb2b8",
+                        "primary": "#e93d5d",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#dbc0c0",
+                        "surface-container-low": "#fee2e2",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#e93d5d",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#fce8eb",
+                        "outline-variant": "#e2bebf",
+                        "on-secondary-container": "#2d3748",
+                        "surface-bright": "#fdf5f6",
+                        "outline": "#d4949b",
+                        "on-tertiary-fixed-variant": "#554242",
+                        "tertiary": "#64748b",
+                        "on-primary-fixed": "#40000e",
+                        "secondary-container": "#fecdd3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#e9cece",
+                        "on-secondary-fixed": "#121c2b",
+                        "on-primary-fixed-variant": "#91002c",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "on-background": "#2d3748",
+                        "background": "#fdf5f6",
+                        "inverse-primary": "#ffb2b8",
+                        "surface-variant": "#fbd1d4",
+                        "surface-container-high": "#fcddde",
+                        "secondary-fixed-dim": "#bdc7dc",
+                        "surface": "#fdf5f6",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#64748b",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#2d3748"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "stack-sm": "0.5rem",
+                        "gutter": "1.5rem",
+                        "margin-mobile": "1rem",
+                        "stack-md": "1rem",
+                        "container-max": "1280px",
+                        "stack-lg": "2rem",
+                        "margin-desktop": "48px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-mono": ["JetBrains Mono", "monospace"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}],
+                        "caption": ["12px", {lineHeight: "16px", fontWeight: "500"}],
+                        "headline-md": ["24px", {lineHeight: "32px", fontWeight: "700"}],
+                        "display-lg-mobile": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800"}],
+                        "label-bold": ["14px", {lineHeight: "20px", fontWeight: "600"}],
+                        "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+                        "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800"}],
+                        "label-mono": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(.33); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+        .humanitarian-card {
+            background: #ffffff;
+            border: 1px solid #e2bebf;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        }
+        .glow-button {
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 20px rgba(182, 16, 60, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #fdf5f6;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #fcddde;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen flex flex-col selection:bg-primary selection:text-on-primary">
+<header class="bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-margin-desktop w-full h-16 z-50">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">Thalessaviour</span>
+<div class="h-4 w-[1px] bg-outline-variant hidden md:block"></div>
+<span class="font-label-mono text-label-mono text-on-surface-variant hidden md:block tracking-[0.2em]">NODE_INTEGRATION_v4.2</span>
+</div>
+<div class="flex items-center gap-6">
+<button class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors duration-150">Abort Registration</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center py-16 px-margin-mobile md:px-margin-desktop relative overflow-hidden">
+<div class="absolute inset-0 pointer-events-none opacity-40">
+<div class="absolute top-0 left-1/4 w-[1px] h-full bg-outline-variant"></div>
+<div class="absolute top-1/3 left-0 w-full h-[1px] bg-outline-variant"></div>
+<div class="absolute top-0 right-1/4 w-[1px] h-full bg-outline-variant"></div>
+</div>
+<div class="max-w-[1000px] w-full z-10">
+<div class="mb-12">
+<h1 class="font-display-lg text-4xl md:text-5xl mb-2 text-on-surface font-extrabold">4. NGO / Partner Bank Integration</h1>
+<p class="font-label-mono text-label-mono text-primary uppercase tracking-widest">SYSTEM_STATUS: AUTHENTICATING_PARTNER_NODE</p>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+<section class="space-y-8">
+<div>
+<h2 class="font-label-mono text-label-bold text-on-surface-variant mb-6 uppercase tracking-widest flex items-center gap-2">
+                            Organization Details
+                            <span class="h-px flex-grow bg-outline-variant"></span>
+</h2>
+<div class="space-y-6">
+<div class="group">
+<div class="flex justify-between items-end mb-2">
+<label class="font-label-bold text-on-surface">Registered Organization Name</label>
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" placeholder="Enter full legal entity name" type="text"/>
+</div>
+<div class="group">
+<div class="flex justify-between items-end mb-2">
+<label class="font-label-bold text-on-surface">Official Registration Number</label>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" placeholder="Enter government reg ID" type="text"/>
+<p class="mt-2 font-caption text-on-surface-variant italic">Verify via government database</p>
+</div>
+<div class="group relative">
+<div class="flex justify-between items-end mb-2">
+<label class="font-label-bold text-on-surface">Primary Administrator Email</label>
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="person">person</span>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" placeholder="admin@org.com" type="email"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+<div class="relative w-4 h-4">
+<div class="absolute inset-0 bg-primary rounded-full pulse-ring"></div>
+<div class="absolute inset-2 bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<p class="mt-2 font-caption text-on-surface-variant flex items-center gap-1">
+                                    (Requires domain verification) 
+                                    <span class="material-symbols-outlined text-primary text-[14px]" data-icon="verified" data-weight="fill">verified</span>
+</p>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-8">
+<div>
+<h2 class="font-label-mono text-label-bold text-on-surface-variant mb-6 uppercase tracking-widest flex items-center gap-2">
+                            Infrastructure Setup
+                            <span class="h-px flex-grow bg-outline-variant"></span>
+</h2>
+<div class="space-y-8">
+<div class="space-y-6">
+<h3 class="font-label-bold text-on-surface-variant mb-4 uppercase tracking-widest flex items-center gap-2">
+                                    Facility Location
+                                    <span class="h-px flex-grow bg-outline-variant opacity-25"></span>
+</h3>
+<div class="grid grid-cols-1 gap-6">
+<div class="group">
+<div class="flex justify-between items-end mb-2">
+<label class="font-label-bold text-on-surface">City</label>
+<span class="material-symbols-outlined text-[18px] text-primary">location_city</span>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" placeholder="Enter city name" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="group">
+<div class="flex justify-between items-end mb-2">
+<label class="font-label-bold text-on-surface">Area</label>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" placeholder="District/Zone" type="text"/>
+</div>
+<div class="group">
+<div class="flex justify-between items-end mb-2">
+<label class="font-label-bold text-on-surface">Pincode</label>
+</div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" placeholder="Postal Code" type="text"/>
+</div>
+</div>
+<div class="group">
+<button class="w-full flex items-center justify-center gap-2 px-4 py-3 border border-dashed border-primary text-primary rounded-lg hover:bg-primary/5 transition-colors font-label-bold uppercase tracking-widest" type="button">
+<span class="material-symbols-outlined text-[18px]">my_location</span>
+                                            Auto-detect Location
+                                        </button>
+</div>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between items-end mb-2">
+<label class="font-label-bold text-on-surface">Inventory API Sync Method</label>
+<div class="flex gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="settings">settings</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="hub">hub</span>
+</div>
+</div>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary appearance-none cursor-pointer">
+<option>Select integration method</option>
+<option selected="">REST API Polling</option>
+<option>Webhook Push</option>
+<option>Manual CSV Batch</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+<span class="material-symbols-outlined text-primary" data-icon="expand_more">expand_more</span>
+</div>
+<div class="mt-1 h-[2px] bg-gradient-to-r from-primary/60 to-transparent w-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="md:col-span-2 flex flex-col items-center mt-6">
+<div class="w-full mb-12">
+<h2 class="font-label-mono text-label-bold text-on-surface-variant mb-6 uppercase tracking-widest flex items-center gap-2">
+                            Data Onboarding
+                            <span class="h-px flex-grow bg-outline-variant"></span>
+</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="group cursor-pointer">
+<div class="flex justify-between items-end mb-2">
+<label class="font-label-bold text-on-surface">Donor Data</label>
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<div class="border-2 border-dashed border-outline-variant bg-surface-container-lowest rounded-lg p-8 flex flex-col items-center justify-center gap-3 hover:border-primary hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="upload_file">upload_file</span>
+<p class="text-body-md text-on-surface-variant text-center">Drag &amp; drop or click to upload donor registry</p>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="flex justify-between items-end mb-2">
+<label class="font-label-bold text-on-surface">Blood Inventory Data</label>
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<div class="border-2 border-dashed border-outline-variant bg-surface-container-lowest rounded-lg p-8 flex flex-col items-center justify-center gap-3 hover:border-primary hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="inventory_2">inventory_2</span>
+<p class="text-body-md text-on-surface-variant text-center">Drag &amp; drop or click to upload current inventory logs</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-4 p-5 bg-surface-container-low humanitarian-card w-full max-w-[600px] mb-12">
+<div class="relative pt-1">
+<input checked="" class="w-5 h-5 bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary rounded-lg cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-bold text-on-surface">Compliance Framework:</span>
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="lock">lock</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Acknowledge Layer 3 Real-Time Sync &amp; Data Anonymization protocols for secure biological logistics.</p>
+</div>
+</div>
+<div class="relative group">
+<button class="relative px-12 py-5 bg-primary text-white rounded-lg font-label-bold uppercase tracking-[0.2em] glow-button flex items-center gap-3 shadow-lg hover:bg-primary/90">
+                            [ Generate API Keys &amp; Connect ]
+                        </button>
+</div>
+</div>
+</form>
+</div>
+</main>
+<footer class="bg-surface-container-lowest border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-margin-desktop py-8 w-full">
+<div class="flex flex-col md:flex-row items-center gap-6">
+<span class="font-label-bold uppercase tracking-widest text-primary">Thalessaviour LOGISTICS</span>
+<div class="flex gap-4">
+<a class="font-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="font-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Security Compliance</a>
+<a class="font-caption text-on-surface-variant hover:text-primary transition-colors" href="#">SLA</a>
+</div>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-3">
+<p class="font-caption text-on-surface-variant">© 2024 Thalessaviour LOGISTICS. CRITICAL INFRASTRUCTURE SECURED.</p>
+<div class="flex items-center gap-1 opacity-60 grayscale hover:grayscale-0 transition-all">
+<span class="material-symbols-outlined text-[14px]" data-icon="change_history">change_history</span>
+<span class="font-label-mono text-[10px]">Humanitarian Partner</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for input focus
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.classList.add('ring-1', 'ring-primary', 'border-primary');
+            });
+            el.addEventListener('blur', () => {
+                el.classList.remove('ring-1', 'ring-primary', 'border-primary');
+            });
+        });
+
+        // Simple typing effect for "Generating" state on button click
+        const btn = document.querySelector('.glow-button');
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const originalText = btn.innerText;
+            btn.innerText = '[ INITIALIZING SECURE HANDSHAKE... ]';
+            btn.classList.add('animate-pulse');
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.innerText = '[ API KEYS GENERATED: HP_PRTR_XXXX_XXXX ]';
+                btn.classList.remove('animate-pulse');
+                btn.classList.remove('bg-primary');
+                btn.classList.add('bg-green-600');
+            }, 2000);
+        });
+    </script>
+</body></html>

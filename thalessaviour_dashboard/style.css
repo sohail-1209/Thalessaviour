@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+:root {
+    --primary: #e93d5d;
+    --navy: #2d3748;
+    --bg-pink: #fee2e2;
+    --surface-pink: #fff1f2;
+    --slate: #64748b;
+}
+
+body { 
+    background-color: var(--bg-pink); 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar { 
+    background-color: var(--navy);
+    box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+}
+
+/* Tab Logic */
+.tab-content { display: none; animation: fadeIn 0.4s ease; }
+.tab-content.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navigation */
+.nav-item { 
+    transition: 0.3s; 
+    border-radius: 12px;
+    color: var(--bg-pink);
+}
+.nav-item:hover {
+    background: rgba(255,255,255,0.05);
+}
+.nav-item.active { 
+    background: var(--primary); 
+    color: white;
+    box-shadow: 0 4px 15px rgba(233, 61, 93, 0.4);
+}
+
+/* Glass Cards */
+.glass-card {
+    background: var(--surface-pink);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(233, 61, 93, 0.05);
+}
+
+/* Metric Cards */
+.metric-card {
+    background-color: var(--surface-pink);
+    border-left: 6px solid var(--primary);
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.metric-card:hover { transform: translateY(-8px); }
+
+.metric-red { border-left-color: var(--primary); }
+.metric-navy { border-left-color: var(--navy); }
+.metric-slate { border-left-color: var(--slate); }
+
+/* Buttons */
+.btn-gradient {
+    background: linear-gradient(90deg, var(--primary) 0%, #ff6b6b 100%);
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 20px rgba(233, 61, 93, 0.2);
+}
+.btn-gradient:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(233, 61, 93, 0.3);
+}
+
+/* Badges */
+.badge {
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+}
+.badge-pos { background: #fee2e2; color: var(--primary); }
+.badge-neg { background: #e0f2fe; color: #0369a1; }

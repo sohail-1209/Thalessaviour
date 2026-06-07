@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thalessaviour | Admin Command Center</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Third Party Libs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar w-72 flex-shrink-0 flex flex-col p-8 text-white">
+        <div class="flex items-center space-x-4 mb-12">
+            <div class="p-2 bg-white rounded-xl shadow-lg">
+                <img src="https://cdn-icons-png.flaticon.com/512/822/822143.png" class="w-8 h-8">
+            </div>
+            <h1 class="text-2xl font-black tracking-tighter">Thalessaviour</h1>
+        </div>
+        
+        <nav class="flex-1 space-y-4">
+            <div onclick="showTab('overview')" id="nav-overview" class="nav-item active p-4 flex items-center space-x-4 cursor-pointer">
+                <i class="fas fa-chart-line text-lg"></i>
+                <span class="font-bold">Command Center</span>
+            </div>
+            <div onclick="showTab('directory')" id="nav-directory" class="nav-item p-4 flex items-center space-x-4 cursor-pointer hover:bg-white/10">
+                <i class="fas fa-users text-lg"></i>
+                <span class="font-bold">Donor Intelligence</span>
+            </div>
+            <div onclick="showTab('agent')" id="nav-agent" class="nav-item p-4 flex items-center space-x-4 cursor-pointer hover:bg-white/10">
+                <i class="fas fa-brain text-lg"></i>
+                <span class="font-bold">AI Optimizer</span>
+            </div>
+        </nav>
+
+        <div class="mt-auto p-4 bg-white/5 rounded-2xl border border-white/10">
+            <p class="text-xs uppercase tracking-widest text-slate-400 font-bold mb-2">Network Health</p>
+            <div class="flex items-center space-x-2">
+                <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                <span class="text-sm font-bold text-white">Live Synchronized</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-12">
+        
+        <!-- Overview Tab -->
+        <section id="overview" class="tab-content active">
+            <div class="mb-10">
+                <h1 class="text-5xl font-black text-slate-800 mb-2">Welcome back, <span class="text-[#e93d5d]">Admin</span></h1>
+                <p class="text-slate-500 font-medium">Real-time blood supply orchestration & analytics.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="metric-card metric-red p-8 rounded-3xl shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-3 bg-rose-100 rounded-2xl text-[#e93d5d]"><i class="fas fa-heartbeat text-2xl"></i></div>
+                        <span class="text-green-500 font-bold text-sm">+12%</span>
+                    </div>
+                    <p class="text-slate-500 font-bold text-sm uppercase tracking-wider">Active Donors</p>
+                    <p class="text-4xl font-black text-slate-800 mt-1">4,436</p>
+                </div>
+                <div class="metric-card metric-navy p-8 rounded-3xl shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-3 bg-blue-100 rounded-2xl text-[#2d3748]"><i class="fas fa-link text-2xl"></i></div>
+                        <span class="text-blue-500 font-bold text-sm">Active</span>
+                    </div>
+                    <p class="text-slate-500 font-bold text-sm uppercase tracking-wider">Life Bridges</p>
+                    <p class="text-4xl font-black text-slate-800 mt-1">83</p>
+                </div>
+                <div class="metric-card metric-slate p-8 rounded-3xl shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-3 bg-slate-100 rounded-2xl text-[#64748b]"><i class="fas fa-tint text-2xl"></i></div>
+                        <span class="text-orange-500 font-bold text-sm">2.5k Total</span>
+                    </div>
+                    <p class="text-slate-500 font-bold text-sm uppercase tracking-wider">Units Collected</p>
+                    <p class="text-4xl font-black text-slate-800 mt-1">2,500</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="glass-card p-10">
+                    <h3 class="text-xl font-black text-slate-800 mb-6 flex items-center">
+                        <i class="fas fa-chart-pie mr-3 text-[#e93d5d]"></i> Blood Group Mix
+                    </h3>
+                    <canvas id="bloodGroupChart" height="250"></canvas>
+                </div>
+                <div class="glass-card p-10">
+                    <h3 class="text-xl font-black text-slate-800 mb-6 flex items-center">
+                        <i class="fas fa-city mr-3 text-[#2d3748]"></i> High-Activity Zones
+                    </h3>
+                    <canvas id="cityChart" height="250"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Directory Tab -->
+        <section id="directory" class="tab-content">
+            <h1 class="text-4xl font-black text-slate-800 mb-8">Intelligence Directory</h1>
+            
+            <div class="flex flex-wrap gap-4 mb-8">
+                <div class="flex-1 min-w-[300px] relative">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="donorSearch" placeholder="Search donors by name, area or city..." 
+                           class="w-full pl-12 pr-4 py-4 rounded-2xl border-none glass-card focus:ring-4 ring-rose-200 outline-none font-medium text-slate-800 bg-white">
+                </div>
+                <select id="bgFilter" class="px-6 py-4 rounded-2xl glass-card font-bold text-slate-700 outline-none border-none bg-white">
+                    <option>All Blood Groups</option>
+                    <option>A Positive</option>
+                    <option>O Positive</option>
+                    <option>B Positive</option>
+                    <option>AB Positive</option>
+                    <option>A Negative</option>
+                    <option>O Negative</option>
+                    <option>B Negative</option>
+                    <option>AB Negative</option>
+                </select>
+            </div>
+
+            <div class="glass-card overflow-hidden">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-100">
+                            <th class="p-6 text-slate-500 font-black uppercase text-xs tracking-widest">Full Name</th>
+                            <th class="p-6 text-slate-500 font-black uppercase text-xs tracking-widest">Type</th>
+                            <th class="p-6 text-slate-500 font-black uppercase text-xs tracking-widest">Zone</th>
+                            <th class="p-6 text-slate-500 font-black uppercase text-xs tracking-widest">Reliability</th>
+                            <th class="p-6 text-slate-500 font-black uppercase text-xs tracking-widest">Last Activity</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-700 font-bold">
+                        <!-- LIVE DATA INJECTED HERE -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Agent Tab -->
+        <section id="agent" class="tab-content">
+            <h1 class="text-4xl font-black text-slate-800 mb-10">AI Bridge Optimizer</h1>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="glass-card p-8">
+                        <h2 class="text-xl font-black text-slate-800 mb-6 flex items-center">
+                            <i class="fas fa-clipboard-list mr-3 text-rose-500"></i> Patient Profile
+                        </h2>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2">Blood Required</label>
+                                <select id="p_bg" class="w-full p-4 rounded-xl bg-slate-50 border-none font-bold outline-none ring-2 ring-transparent focus:ring-rose-200">
+                                    <option>O Positive</option>
+                                    <option>A Positive</option>
+                                    <option>B Positive</option>
+                                    <option>AB Positive</option>
+                                    <option>A Negative</option>
+                                    <option>O Negative</option>
+                                    <option>B Negative</option>
+                                    <option>AB Negative</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2">Target City</label>
+                                <input type="text" id="p_city" value="Hyderabad" class="w-full p-4 rounded-xl bg-slate-50 border-none font-bold outline-none ring-2 ring-transparent focus:ring-rose-200">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2">Target Area</label>
+                                <input type="text" id="p_area" value="Gachibowli" class="w-full p-4 rounded-xl bg-slate-50 border-none font-bold outline-none ring-2 ring-transparent focus:ring-rose-200">
+                            </div>
+                            <button onclick="runAgent()" class="btn-gradient w-full py-5 text-white font-black text-lg rounded-2xl uppercase tracking-tighter">
+                                Trigger AI Allocation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <div id="agentResult" class="hidden glass-card p-10 min-h-[400px]">
+                        <div class="flex items-center space-x-4 mb-8">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i class="fas fa-shield-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black text-slate-800">Optimization Successful</h3>
+                                <p class="text-slate-500 font-bold">10 High-reliability donors secured.</p>
+                            </div>
+                        </div>
+                        <div id="aiResponse" class="space-y-6 text-slate-600 leading-relaxed font-medium">
+                            <!-- Dynamic Content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

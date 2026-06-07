@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thalessaviour | Demand Node Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/><style id="bw-global">/* ===== Thalessaviour Global Design System ===== */*, *::before, *::after { box-sizing: border-box; }body { font-family: 'Inter', sans-serif !important; }.mono, .font-label-mono, [class*="label-mono"] { font-family: 'JetBrains Mono', monospace !important; }/* Sidebar uniform width & style */aside.w-64, aside[class*="w-64"] {  width: 256px !important;  background: #fee2e2 !important;  border-right: 1px solid #e2bebf !important;}/* Nav active state — standardized */aside nav a[class*="active"], aside nav a[class*="bg-secondary-container"] {  background: #fecdd3 !important;  color: #2d3748 !important;  border-right: 3px solid #e93d5d !important;  font-weight: 600 !important;}/* Scrollbar uniform */::-webkit-scrollbar { width: 4px; }::-webkit-scrollbar-thumb { background: #e2bebf; border-radius: 4px; }/* Card uniform */.hf-card, .card-bw {  background: #ffffff;  border: 1px solid #e2bebf;  border-radius: 8px;}/* Header height consistency */header.h-16, header[class*="h-16"], header[class*="sticky top-0"] {  height: 56px !important;  background: #ffffff !important;  border-bottom: 1px solid #e2bebf !important;}/* Primary color anchors */:root {  --bw-primary: #e93d5d;  --bw-primary-container: #e93d5d;  --bw-surface-low: #fee2e2;  --bw-outline: #e2bebf;  --bw-on-surface: #2d3748;  --bw-on-surface-variant: #64748b;}</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-container-high": "#fcddde", "on-secondary-container": "#2d3748", "tertiary-container": "#6b5757", primary: "#e93d5d", "surface-dim": "#fddbdf", "on-secondary-fixed": "#121c2b", outline: "#d4949b", tertiary: "#64748b", "surface-variant": "#fbd1d4", "on-primary-fixed-variant": "#91002c", "on-primary-fixed": "#40000e", "on-surface-variant": "#64748b", "on-error-container": "#93000a", "on-tertiary-container": "#e9cece", "on-secondary-fixed-variant": "#3d4758", "on-tertiary-fixed-variant": "#554242", "on-error": "#ffffff", "primary-container": "#e93d5d", "on-secondary": "#ffffff", "surface-container-highest": "#fbd1d4", "tertiary-fixed-dim": "#dbc0c0", "inverse-on-surface": "#eaf1ff", "surface-bright": "#fdf5f6", "tertiary-fixed": "#f8dcdc", surface: "#fdf5f6", "primary-fixed": "#ffdadb", "surface-container": "#fce8eb", "on-primary-container": "#ffc7ca", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#261818", "on-primary": "#ffffff", "on-background": "#2d3748", "secondary-container": "#fecdd3", background: "#fdf5f6", secondary: "#64748b", "on-surface": "#2d3748", "surface-tint": "#ba143e", "error-container": "#ffdad6", error: "#ba1a1a", "inverse-surface": "#213145", "secondary-fixed-dim": "#bdc7dc", "primary-fixed-dim": "#ffb2b8", "secondary-fixed": "#d9e3f8", "surface-container-lowest": "#ffffff", "surface-container-low": "#fee2e2", "outline-variant": "#e2bebf", "inverse-primary": "#ffb2b8"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {unit: "4px", "margin-mobile": "1rem", "max-width": "1440px", "margin-desktop": "48px", gutter: "1.5rem", "stack-sm": "0.5rem", "stack-md": "1rem", "container-max": "1280px", "stack-lg": "2rem"}, fontFamily: {"label-mono": ["JetBrains Mono"], "headline-lg": ["Inter"], "headline-lg-mobile": ["Inter"], display: ["Inter"], "body-lg": ["Inter"], "body-sm": ["Inter"], "headline-md": ["Inter"], headline: ["Inter"], body: ["Inter"], label: ["Inter"], "body-md": ["Inter"], "label-bold": ["Inter"], "display-lg-mobile": ["Inter"], caption: ["Inter"], "display-lg": ["Inter"]}, fontSize: {"label-mono": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], display: ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "700"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-bold": ["14px", {lineHeight: "20px", fontWeight: "600"}], "display-lg-mobile": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800"}], caption: ["12px", {lineHeight: "16px", fontWeight: "500"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800"}]}}}};</script>
+<style>
+        .pulse-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid #dc2626;
+            animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        .shimmer-bg {
+            background: linear-gradient(90deg, #0F1115 0%, #16191E 50%, #0F1115 100%);
+            background-size: 200% 100%;
+            animation: shimmer 5s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-sm selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="bg-background border-b border-outline-variant docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-unit max-w-max-width mx-auto">
+<div class="font-display text-headline-md font-bold tracking-tight text-on-background uppercase">
+                Thalessaviour
+            </div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/20 transition-colors font-label-mono text-label-mono" href="./patient_profile_demand_node_account_management.html">Profile</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-on-surface cursor-pointer p-2 transition-all">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-on-surface cursor-pointer p-2 transition-all">settings</span>
+<div class="w-8 h-8 rounded-full border border-outline-variant overflow-hidden">
+<img alt="A. Sharma Sr. Administrator Profile" data-alt="A professional close-up portrait of a senior administrator in a high-tech medical environment. He has a focused and calm expression, illuminated by soft blue and white ambient lighting from nearby digital screens. The image captures a clean, clinical aesthetic with subtle depth and sharp detail, reflecting a high-performance corporate atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9NbKGdDhLEE9JDa2gK94CcB4sS7PF5K22d76SypHmJxOpyMKYTlv3ofgFggxkKQvj88giQoxzAP7Xi77Q6ZmTnC5WUVabigcx83yfDT41bE0sMBfkiVhkEW8iuRcaLkAqiJ3KovjelLXfZyI4UOtJF53M7CqS6XOHli_9_8mL0zwEWGWUxXQPkE9nbvhMjNMPeawj6iJ7HJnxl0kOQoi4b_C85i9o4RP73S9gXcaq7oKE8ePv7JCluMtPJc0B5rj6_nLB1pg4Qgk8"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col md:flex-row max-w-max-width mx-auto w-full">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col h-full w-64 border-r border-outline-variant p-unit bg-surface-dim shrink-0">
+<div class="p-4 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">favorite</span>
+</div>
+<div>
+<div class="font-display text-headline-md font-bold text-on-surface leading-tight">Thalessaviour</div>
+<div class="font-label-mono text-[10px] text-on-surface-variant opacity-60">Patient Portal</div>
+</div>
+</div>
+</div>
+<nav class="space-y-1 px-2">
+<a class="flex items-center gap-3 text-on-primary bg-primary-container font-bold rounded-lg my-1 p-3 transition-all duration-200" href="./patient_journey_clinical_logistics_sync.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-mono text-label-mono">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high p-3 rounded-lg transition-all duration-200" href="./patient_profile_demand_node_account_management.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-mono text-label-mono">Profile</span>
+</a>
+</nav>
+<div class="mt-auto px-4 pb-8">
+<div class="flex flex-col gap-2 opacity-60">
+<div class="flex items-center gap-2 text-label-mono font-label-mono cursor-pointer hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+Log Out
+</div>
+</div>
+</div>
+</aside>
+<!-- Content Canvas -->
+<section class="flex-grow p-6 md:p-margin-desktop overflow-y-auto">
+<div class="flex items-center justify-between mb-8">
+<h1 class="font-display font-bold text-headline-lg uppercase tracking-tight">My Patient Journey</h1>
+<div class="flex items-center gap-2 text-primary font-label-mono text-label-mono border border-primary/20 bg-primary/5 px-3 py-1 rounded">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse" style="opacity: 0.5;"></span>
+                    DEMAND NODE ACTIVE
+                </div>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- 1. Current Status (Hero Card) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant p-8 rounded-xl relative overflow-hidden group">
+<div class="absolute inset-0 shimmer-bg opacity-10 pointer-events-none"></div>
+<div class="relative z-10">
+<p class="font-label-mono text-label-mono text-on-surface-variant uppercase mb-6">Current Status</p>
+<!-- Stepper -->
+<div class="flex items-center justify-between relative px-4 py-8">
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-outline-variant -translate-y-1/2"></div>
+<div class="absolute top-1/2 left-0 h-[2px] bg-primary -translate-y-1/2 transition-all duration-1000" style="width: 75%;"></div>
+<!-- Steps -->
+<div class="relative z-10 flex flex-col items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-primary border-4 border-background"></div>
+<span class="font-label-mono text-[10px] text-on-surface">ENTRY</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-primary border-4 border-background flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-background font-bold">check</span>
+</div>
+<span class="font-label-mono text-[10px] text-on-surface">MATCH</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-primary border-4 border-background"></div>
+<span class="font-label-mono text-[10px] text-on-surface">ACTION</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-surface-container-high border-4 border-background">
+<div class="pulse-ring"></div>
+</div>
+<span class="font-label-mono text-[10px] text-primary">FULFILLMENT</span>
+</div>
+</div>
+<div class="mt-12 text-center">
+<div class="flex items-center justify-center gap-2 mb-2">
+<h2 class="font-display text-display uppercase tracking-tight">Fulfillment Pending</h2>
+<span class="material-symbols-outlined text-on-surface-variant cursor-help" title="Fulfillment is currently awaiting manual logistics verification.">info</span>
+</div>
+<p class="text-on-surface-variant font-label-mono text-label-mono">Persuader Agent (Scenario B) Engaged</p>
+</div>
+</div>
+</div>
+<!-- 2. Matching Details -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 bg-surface-container-low border border-outline-variant p-6 rounded-xl flex flex-col justify-between">
+<div>
+<p class="font-label-mono text-label-mono text-on-surface-variant uppercase mb-4">Matching Details</p>
+<h3 class="font-display text-display leading-tight mb-2">O-NEGATIVE</h3>
+<div class="flex justify-between items-end border-t border-outline-variant pt-4">
+<div class="text-on-surface-variant text-label-mono font-label-mono">Matched Donors Tiered</div>
+<div class="text-on-surface font-label-mono">O-Patient 4</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-label-mono text-label-mono text-on-surface-variant uppercase">Assigned Volunteer</h4>
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-[10px] font-label-mono text-tertiary uppercase">Node Sync: Active</span>
+</div>
+</div>
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full border border-tertiary/30 bg-surface-container-highest flex items-center justify-center font-bold text-headline-md text-tertiary">SK</div>
+<div>
+<h5 class="font-bold text-headline-md">Sarah K.</h5>
+<p class="text-body-sm text-on-surface-variant">Lead Coordinator | <span class="text-tertiary">En Route</span></p>
+</div>
+</div>
+<button class="w-full bg-surface-container-highest border border-outline-variant text-on-surface font-bold py-3 rounded flex items-center justify-center gap-2 hover:bg-surface-variant/20 transition-all uppercase tracking-widest text-[12px]">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+        Contact Volunteer
+    </button>
+</div></div>
+<div class="mt-4 flex items-center gap-2">
+<span class="font-label-mono text-[10px] text-on-surface-variant uppercase">Persuader Agent Status:</span>
+<span class="font-label-mono text-[10px] text-tertiary font-bold px-2 py-0.5 border border-tertiary/20 rounded">ACTIVE</span>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant space-y-4"><div class="flex justify-between items-center"><p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Transfusion Schedule</p><span class="material-symbols-outlined text-on-surface-variant text-[18px]">calendar_today</span></div><div class="grid grid-cols-2 gap-4"><div class="bg-surface-container-lowest p-3 rounded border border-outline-variant"><p class="text-[10px] font-label-mono text-on-surface-variant uppercase mb-1">Last Date</p><p class="font-label-mono text-on-surface">2023-10-12</p></div><div class="bg-surface-container-lowest p-3 rounded border border-outline-variant"><p class="text-[10px] font-label-mono text-on-surface-variant uppercase mb-1">Expected Next</p><p class="font-label-mono text-primary">2023-11-05</p></div></div><div class="mt-4"><p class="text-[10px] font-label-mono text-on-surface-variant uppercase mb-2">Matching Status</p><div class="flex items-center gap-2 bg-primary/10 border border-primary/20 p-2 rounded"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label-mono text-label-mono text-primary uppercase font-bold">Units Secured</span></div></div></div></div>
+<!-- 3. Action Required -->
+<!-- 4. Fulfillment Progress -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant p-6 rounded-xl">
+<div class="flex justify-between items-start mb-8">
+<div>
+<p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Fulfillment Progress</p>
+<h3 class="font-display text-headline-lg uppercase">Matched Units</h3>
+<p class="text-on-surface-variant text-body-sm max-w-md mt-2">High fidelity units aggregated from matched historical summaries across the critical window.</p>
+</div>
+<div class="text-right">
+<span class="font-display text-display text-primary">82%</span>
+<p class="font-label-mono text-[10px] text-on-surface-variant">NODE SATURATION</p>
+</div>
+</div>
+<!-- Bar Chart Visual -->
+<div class="flex items-end gap-2 h-32 px-2">
+<div class="flex-1 bg-outline-variant rounded-t-sm h-[15%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm h-[25%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm h-[45%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm h-[40%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm h-[60%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm h-[75%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm h-[82%] bg-primary shadow-[0_0_10px_rgba(255,180,171,0.3)]"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm h-[85%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm h-[70%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm h-[95%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm h-[80%] transition-all hover:bg-primary"></div>
+</div>
+<div class="flex justify-between mt-4 font-label-mono text-[10px] text-on-surface-variant opacity-40 px-2">
+<span class="">NODE 01</span>
+<span class="">NODE 05</span>
+<span class="">NODE 11</span>
+</div>
+</div>
+<!-- Sidebar Content (Desktop Only Integration) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<!-- My Profile Sidebar Card -->
+<!-- System Feed -->
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background border-t border-outline-variant full-width py-4 mt-auto">
+<div class="flex justify-between items-center px-margin-desktop w-full max-w-max-width mx-auto">
+<div class="font-label-mono text-label-mono text-outline">
+                © 2023 Thalessaviour Logistics Network
+            </div>
+<div class="flex gap-6 items-center">
+<a class="font-label-mono text-label-mono text-outline hover:text-on-surface transition-colors" href="#">HIPAA Compliant</a>
+<a class="font-label-mono text-label-mono text-outline hover:text-on-surface transition-colors" href="#">GDPR</a>
+<a class="font-label-mono text-label-mono text-outline hover:text-on-surface transition-colors" href="#">Security Protocols</a>
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-[16px]">medical_services</span>
+<span class="font-label-mono text-[10px] font-bold">HIPAA &amp; GDPR</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- Mobile Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-low flex justify-around items-center py-4 border-t border-outline-variant z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="./patient_journey_clinical_logistics_sync.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-label-mono uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="./patient_profile_demand_node_account_management.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-mono uppercase">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple interaction for numbers and bar highlights
+        document.querySelectorAll('.flex-1.bg-outline-variant').forEach(bar => {
+            bar.addEventListener('mouseover', () => {
+                bar.style.transform = 'translateY(-4px)';
+            });
+            bar.addEventListener('mouseout', () => {
+                bar.style.transform = 'translateY(0px)';
+            });
+        });
+
+        // Simulating node updates
+        setInterval(() => {
+            const statusNode = document.querySelector('.animate-pulse');
+            if(statusNode) {
+                statusNode.style.opacity = statusNode.style.opacity === '1' ? '0.5' : '1';
+            }
+        }, 1000);
+    </script>
+</body></html>
